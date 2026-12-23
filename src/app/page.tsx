@@ -31,26 +31,52 @@ const foundationPhotos = {
   ],
 };
 
-function FoundationPhotoPair({ chapter, crossfade = false }: { chapter: "people" | "land"; crossfade?: boolean }) {
+function FoundationPhotoPair({ chapter }: { chapter: "people" | "land" }) {
   return (
-    <div className="relative grid grid-cols-12 items-start gap-x-4 md:gap-x-8 lg:gap-x-10">
+    <div className="relative grid grid-cols-12 items-start gap-4 md:gap-x-8 lg:gap-x-10">
       {foundationPhotos[chapter].map((photo, index) => (
         <figure key={photo.src} className={index === 0
           ? "relative col-span-12 h-[min(54svh,32rem)] overflow-hidden bg-[#d5ac8a] md:col-span-8 md:h-[min(46svh,30rem)]"
-          : "relative hidden h-[min(42svh,27rem)] overflow-hidden bg-[#d5ac8a] md:col-span-4 md:mt-[clamp(24px,6svh,85px)] md:block"}>
-          <Image src={photo.src} alt={photo.alt} fill sizes={index === 0 ? "(max-width: 767px) calc(100vw - 48px), 60vw" : "(max-width: 767px) 1px, 30vw"} className={`object-cover ${photo.position}`} />
-          {crossfade && (
-            <Image src={foundationPhotos.land[index].src} alt={foundationPhotos.land[index].alt} fill sizes={index === 0 ? "(max-width: 767px) calc(100vw - 48px), 60vw" : "(max-width: 767px) 1px, 30vw"} className={`object-cover [opacity:var(--gallery-fade,0)] ${foundationPhotos.land[index].position}`} />
-          )}
+          : "relative col-span-12 h-[min(54svh,32rem)] overflow-hidden bg-[#d5ac8a] md:col-span-4 md:mt-[clamp(24px,6svh,85px)] md:h-[min(42svh,27rem)]"}>
+          <Image src={photo.src} alt={photo.alt} fill sizes={index === 0 ? "(max-width: 767px) calc(100vw - 48px), 60vw" : "(max-width: 767px) calc(100vw - 48px), 30vw"} className={`object-cover ${photo.position}`} />
         </figure>
       ))}
     </div>
   );
 }
 
+function GalleryStep({ step }: { step: number }) {
+  const chapter = step < 2 ? "people" : "land";
+  return (
+    <>
+      <div className="relative hidden grid-cols-12 items-start gap-x-8 md:grid lg:gap-x-10">
+        {[0, 1].map((index) => (
+          <figure key={index} className={index === 0
+            ? "relative col-span-8 h-[min(46svh,30rem)] overflow-hidden bg-[#d5ac8a]"
+            : "relative col-span-4 mt-[clamp(24px,6svh,85px)] h-[min(42svh,27rem)] overflow-hidden bg-[#d5ac8a]"}>
+            {(["people", "land"] as const).map((group) => {
+              const photo = foundationPhotos[group][index];
+              const visible = group === chapter;
+              return (
+                <Image key={photo.src} src={photo.src} alt={visible ? photo.alt : ""} aria-hidden={!visible} fill loading="eager" sizes={index === 0 ? "60vw" : "30vw"} className={`object-cover ${photo.position} ${visible ? "visible" : "invisible"}`} />
+              );
+            })}
+          </figure>
+        ))}
+      </div>
+      <figure className="relative h-[min(54svh,32rem)] overflow-hidden bg-[#d5ac8a] md:hidden">
+        {[...foundationPhotos.people, ...foundationPhotos.land].map((photo, index) => (
+          <Image key={photo.src} src={photo.src} alt={index === step ? photo.alt : ""} aria-hidden={index !== step} fill loading="eager" sizes="(max-width: 767px) calc(100vw - 48px), 1px" className={`object-cover ${photo.position} ${index === step ? "visible" : "invisible"}`} />
+        ))}
+      </figure>
+    </>
+  );
+}
+
 function FoundationGallery() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     const trackElement = track.current;
@@ -62,11 +88,7 @@ function FoundationGallery() {
       const top = Number.parseFloat(window.getComputedStyle(stageElement).top) || 0;
       const travel = Math.max(1, trackElement.offsetHeight - stageElement.offsetHeight);
       const progress = Math.max(0, Math.min(1, (top - trackElement.getBoundingClientRect().top) / travel));
-      const t = Math.max(0, Math.min(1, (progress - 0.14) / 0.72));
-      const fade = t * t * (3 - 2 * t);
-      stageElement.style.setProperty("--gallery-fade", String(fade));
-      stageElement.style.setProperty("--people-label", String(Math.max(0, 1 - 2 * t)));
-      stageElement.style.setProperty("--land-label", String(Math.max(0, 2 * t - 1)));
+      setStep(Math.min(3, Math.floor(progress * 4)));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
     update();
@@ -102,14 +124,12 @@ function FoundationGallery() {
             <path d="M48 26V18c0-8 9-12 16-7l49 30c9 6 14 11 14 21v7M110 43l11 29M120 72h21v31h-21zM127 103v9" />
             <path d="M124 114c0 5-9 10-9 18 0 4 5 6 13 6s13-2 13-6c0-8-8-13-8-18M30 123v9M66 123v9M16 134h64" />
           </svg>
-          <h3 className="relative mb-5 h-[1.15em] font-serif text-4xl font-normal italic leading-[1.15] md:mb-7 md:text-5xl">
-            <span className="sr-only">People and Land</span>
-            <span aria-hidden="true" className="absolute left-0 top-0 [opacity:var(--people-label,1)]">People</span>
-            <span aria-hidden="true" className="absolute left-0 top-0 [opacity:var(--land-label,0)]">Land</span>
+          <h3 className="mb-5 font-serif text-4xl font-normal italic leading-[1.15] md:mb-7 md:text-5xl">
+            {step < 2 ? "People" : "Land"}
           </h3>
-          <FoundationPhotoPair chapter="people" crossfade />
+          <GalleryStep step={step} />
         </div>
-        <div aria-hidden="true" className="h-[55svh] md:h-[65svh]" />
+        <div aria-hidden="true" className="h-[120svh] md:h-[55svh]" />
       </div>
       <div className="hidden motion-reduce:block">
         <h3 className="mb-5 font-serif text-4xl italic md:text-5xl">People</h3>
