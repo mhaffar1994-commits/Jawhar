@@ -31,112 +31,110 @@ const foundationPhotos = {
   ],
 };
 
-function FoundationPhotoPair({ chapter }: { chapter: "people" | "land" }) {
-  return (
-    <div className="relative grid grid-cols-12 items-start gap-4 md:gap-x-8 lg:gap-x-10">
-      {foundationPhotos[chapter].map((photo, index) => (
-        <figure key={photo.src} className={index === 0
-          ? "relative col-span-12 h-[min(54svh,32rem)] overflow-hidden bg-[#d5ac8a] md:col-span-8 md:h-[min(46svh,30rem)]"
-          : "relative col-span-12 h-[min(54svh,32rem)] overflow-hidden bg-[#d5ac8a] md:col-span-4 md:mt-[clamp(24px,6svh,85px)] md:h-[min(42svh,27rem)]"}>
-          <Image src={photo.src} alt={photo.alt} fill sizes={index === 0 ? "(max-width: 767px) calc(100vw - 48px), 60vw" : "(max-width: 767px) calc(100vw - 48px), 30vw"} className={`object-cover ${photo.position}`} />
-        </figure>
-      ))}
-    </div>
-  );
-}
-
-function GalleryStep({ step }: { step: number }) {
-  const chapter = step < 2 ? "people" : "land";
-  return (
-    <>
-      <div className="relative hidden grid-cols-12 items-start gap-x-8 md:grid lg:gap-x-10">
-        {[0, 1].map((index) => (
-          <figure key={index} className={index === 0
-            ? "relative col-span-8 h-[min(46svh,30rem)] overflow-hidden bg-[#d5ac8a]"
-            : "relative col-span-4 mt-[clamp(24px,6svh,85px)] h-[min(42svh,27rem)] overflow-hidden bg-[#d5ac8a]"}>
-            {(["people", "land"] as const).map((group) => {
-              const photo = foundationPhotos[group][index];
-              const visible = group === chapter;
-              return (
-                <Image key={photo.src} src={photo.src} alt={visible ? photo.alt : ""} aria-hidden={!visible} fill loading="eager" sizes={index === 0 ? "60vw" : "30vw"} className={`object-cover ${photo.position} ${visible ? "visible" : "invisible"}`} />
-              );
-            })}
-          </figure>
-        ))}
-      </div>
-      <figure className="relative h-[min(54svh,32rem)] overflow-hidden bg-[#d5ac8a] md:hidden">
-        {[...foundationPhotos.people, ...foundationPhotos.land].map((photo, index) => (
-          <Image key={photo.src} src={photo.src} alt={index === step ? photo.alt : ""} aria-hidden={index !== step} fill loading="eager" sizes="(max-width: 767px) calc(100vw - 48px), 1px" className={`object-cover ${photo.position} ${index === step ? "visible" : "invisible"}`} />
-        ))}
-      </figure>
-    </>
-  );
-}
-
-function FoundationGallery() {
+function GalleryCarousel({ mobile = false }: { mobile?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(0);
+  const [active, setActive] = useState(0);
+  const slides = mobile
+    ? [...foundationPhotos.people.map((photo) => ({ chapter: "people" as const, photos: [photo] })), ...foundationPhotos.land.map((photo) => ({ chapter: "land" as const, photos: [photo] }))]
+    : [{ chapter: "people" as const, photos: foundationPhotos.people }, { chapter: "land" as const, photos: foundationPhotos.land }];
+  const chapter = slides[active]?.chapter ?? "people";
 
-  useEffect(() => {
-    const trackElement = track.current;
-    const stageElement = stage.current;
-    if (!trackElement || !stageElement) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const top = Number.parseFloat(window.getComputedStyle(stageElement).top) || 0;
-      const travel = Math.max(1, trackElement.offsetHeight - stageElement.offsetHeight);
-      const progress = Math.max(0, Math.min(1, (top - trackElement.getBoundingClientRect().top) / travel));
-      setStep(Math.min(3, Math.floor(progress * 4)));
-    };
-    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    const observer = new ResizeObserver(schedule);
-    observer.observe(trackElement);
-    observer.observe(stageElement);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
+  const goTo = (index: number) => {
+    const element = track.current;
+    if (!element) return;
+    const next = Math.max(0, Math.min(slides.length - 1, index));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollTo({ left: next * element.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   return (
-    <div className="relative mt-16 md:mt-24 lg:mt-32">
-      <div ref={track} className="relative motion-reduce:hidden">
-        <div ref={stage} className="sticky top-[96px] isolate">
-          <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="0.85" className="pointer-events-none absolute -top-20 left-[5%] -z-10 h-44 w-44 -rotate-12 text-[#955e62] opacity-[0.15] md:-top-28 md:h-64 md:w-64">
-            <path d="M60 57C31 36 36 11 60 8C84 11 89 36 60 57ZM60 57C91 35 114 46 111 69C105 93 79 92 60 57ZM60 57C87 81 83 110 60 112C37 110 33 81 60 57ZM60 57C32 93 6 91 9 69C12 45 33 36 60 57Z" />
-            <circle cx="60" cy="59" r="10" /><circle cx="60" cy="59" r="4" />
-            <path d="M52 52 43 32M68 52 77 32M68 66 87 73M52 66 33 73M60 70v20" />
-          </svg>
-          <svg aria-hidden="true" viewBox="0 0 100 140" fill="none" stroke="currentColor" strokeWidth="0.8" className="pointer-events-none absolute right-[10%] -top-10 -z-10 h-24 w-20 rotate-12 text-[#955e62] opacity-[0.17] md:-top-12 md:h-44 md:w-32">
-            <path d="M50 8C38 30 12 57 12 84a38 38 0 0 0 76 0C88 57 62 30 50 8Z" />
-            <path d="M26 85c0 13 7 23 18 27" />
-          </svg>
-          <svg aria-hidden="true" viewBox="0 0 180 150" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round" strokeLinecap="round" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-32 w-32 -rotate-6 text-[#955e62] opacity-[0.15] md:left-[36%] md:-bottom-16 md:h-44 md:w-52">
+    <div className={mobile ? "md:hidden" : "hidden md:block"} role="region" aria-label={mobile ? "People and Land, photo gallery" : "People and Land, photographic collections"}>
+      <div className="relative isolate flex min-h-28 items-end justify-between pb-5 md:min-h-40 md:pb-8">
+        <svg aria-hidden="true" viewBox="0 0 100 140" fill="none" stroke="currentColor" strokeWidth="0.8" className="pointer-events-none absolute right-[36%] top-0 h-16 w-12 rotate-12 text-[#955e62] opacity-[0.14] md:right-[7%] md:h-28 md:w-20">
+          <path d="M50 8C38 30 12 57 12 84a38 38 0 0 0 76 0C88 57 62 30 50 8Z" />
+          <path d="M26 85c0 13 7 23 18 27" />
+        </svg>
+        {chapter === "people" ? (
+          <svg aria-hidden="true" viewBox="0 0 180 150" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" strokeLinecap="round" className="pointer-events-none absolute right-0 top-0 h-24 w-28 text-[#955e62] opacity-[0.30] md:right-[16%] md:h-36 md:w-44">
             <path d="M19 109v-23c0-15 12-26 29-26s29 11 29 26v23c0 7-12 13-29 13s-29-6-29-13Z" />
             <path d="M19 86c0 7 13 12 29 12s29-5 29-12M32 62V50c0-6 7-12 16-12s16 6 16 12v12M39 39V26h17v13" />
             <path d="M48 26V18c0-8 9-12 16-7l49 30c9 6 14 11 14 21v7M110 43l11 29M120 72h21v31h-21zM127 103v9" />
             <path d="M124 114c0 5-9 10-9 18 0 4 5 6 13 6s13-2 13-6c0-8-8-13-8-18M30 123v9M66 123v9M16 134h64" />
           </svg>
-          <h3 className="mb-5 font-serif text-4xl font-normal italic leading-[1.15] md:mb-7 md:text-5xl">
-            {step < 2 ? "People" : "Land"}
-          </h3>
-          <GalleryStep step={step} />
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.25" className="pointer-events-none absolute right-4 top-0 h-24 w-24 -rotate-12 text-[#955e62] opacity-[0.26] md:right-[18%] md:h-36 md:w-36">
+            <path d="M60 57C31 36 36 11 60 8C84 11 89 36 60 57ZM60 57C91 35 114 46 111 69C105 93 79 92 60 57ZM60 57C87 81 83 110 60 112C37 110 33 81 60 57ZM60 57C32 93 6 91 9 69C12 45 33 36 60 57Z" />
+            <circle cx="60" cy="59" r="10" /><circle cx="60" cy="59" r="4" />
+            <path d="M52 52 43 32M68 52 77 32M68 66 87 73M52 66 33 73M60 70v20" />
+          </svg>
+        )}
+        <div className="relative z-10 flex items-baseline gap-5 md:gap-10" aria-label="Photographic chapters">
+          {(["people", "land"] as const).map((group) => (
+            <button key={group} type="button" aria-pressed={chapter === group} onClick={() => goTo(group === "people" ? 0 : mobile ? 2 : 1)} className={`font-serif text-3xl font-normal capitalize leading-tight underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 md:text-5xl ${chapter === group ? "italic text-black" : "text-black/45 hover:text-black"}`}>
+              {group}
+            </button>
+          ))}
         </div>
-        <div aria-hidden="true" className="h-[120svh] md:h-[55svh]" />
       </div>
-      <div className="hidden motion-reduce:block">
-        <h3 className="mb-5 font-serif text-4xl italic md:text-5xl">People</h3>
-        <FoundationPhotoPair chapter="people" />
-        <h3 className="mb-5 mt-14 font-serif text-4xl italic md:text-5xl">Land</h3>
-        <FoundationPhotoPair chapter="land" />
+      <div
+        ref={track}
+        onScroll={(event) => {
+          const element = event.currentTarget;
+          const next = Math.round(element.scrollLeft / Math.max(1, element.clientWidth));
+          setActive(Math.max(0, Math.min(slides.length - 1, next)));
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            goTo(active + (event.key === "ArrowRight" ? 1 : -1));
+          }
+        }}
+        tabIndex={0}
+        aria-label="Swipe or use arrow keys to view photographs"
+        className="flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        {slides.map((slide, index) => (
+          <div key={`${slide.chapter}-${index}`} className="w-full shrink-0 snap-start snap-always" role="group" aria-label={`${slide.chapter}, ${index + 1} of ${slides.length}`}>
+            <div className="grid grid-cols-12 items-start gap-4 md:gap-x-8 lg:gap-x-10">
+              {slide.photos.map((photo, photoIndex) => (
+                <figure key={photo.src} className={mobile
+                  ? "relative col-span-12 aspect-[4/5] overflow-hidden bg-[#d5ac8a]"
+                  : photoIndex === 0
+                    ? "relative col-span-8 aspect-[4/3] overflow-hidden bg-[#d5ac8a]"
+                    : "relative col-span-4 mt-10 aspect-[4/5] overflow-hidden bg-[#d5ac8a] lg:mt-16"}>
+                  <Image src={photo.src} alt={photo.alt} fill sizes={mobile ? "(max-width: 767px) calc(100vw - 48px), 1px" : photoIndex === 0 ? "(max-width: 767px) 1px, 60vw" : "(max-width: 767px) 1px, 30vw"} className={`object-cover ${photo.position}`} />
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
+      <div className="mt-4 flex items-center justify-between gap-4 md:mt-6">
+        <div className="flex flex-1 items-center gap-2" aria-label="Gallery progress">
+          {slides.map((slide, index) => (
+            <button key={index} type="button" aria-label={`Show ${slide.chapter} ${mobile ? (index % 2) + 1 : "collection"}`} aria-current={active === index ? "true" : undefined} onClick={() => goTo(index)} className="group flex min-h-11 flex-1 items-center focus-visible:outline-2 focus-visible:outline-offset-2">
+              <span className={`h-[2px] w-full ${active === index ? "bg-[#541039]" : "bg-black/15 group-hover:bg-black/40"}`} />
+            </button>
+          ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" aria-label="Previous photograph" disabled={active === 0} onClick={() => goTo(active - 1)} className="grid size-11 place-items-center rounded-full border border-black/30 hover:bg-black/5 disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4">
+            <svg viewBox="0 0 24 24" className="size-5" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" /></svg>
+          </button>
+          <button type="button" aria-label="Next photograph" disabled={active === slides.length - 1} onClick={() => goTo(active + 1)} className="grid size-11 place-items-center rounded-full border border-black/30 hover:bg-black/5 disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4">
+            <svg viewBox="0 0 24 24" className="size-5" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FoundationGallery() {
+  return (
+    <div className="relative mt-16 md:mt-24 lg:mt-32">
+      <GalleryCarousel />
+      <GalleryCarousel mobile />
     </div>
   );
 }
