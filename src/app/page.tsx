@@ -153,7 +153,7 @@ export default function Home() {
             </h2>
           </div>
           <div className="relative self-center md:col-span-5 md:pt-12">
-            <p className="max-w-[520px] text-lg font-normal leading-[1.8] md:text-xl lg:text-[1.4rem]">
+            <p className="max-w-[520px] font-sans text-lg font-light leading-[1.85] tracking-[0.005em] md:text-xl lg:text-[1.4rem]">
               Jawhar brings together craftsmanship, agriculture and science in the pursuit of natural fragrance. Rooted in the Levant, our work seeks to advance the art of perfumery while serving the lands and communities that make it possible.
             </p>
           </div>
