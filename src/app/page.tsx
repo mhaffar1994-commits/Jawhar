@@ -144,9 +144,12 @@ export default function Home() {
       </section>
 
       <section id="foundation" className="mx-auto max-w-4xl scroll-mt-[88px] px-6 py-24 text-center md:py-40">
-        <h2 className="text-xs font-medium tracking-[0.16em] uppercase">The Foundation</h2>
-        <Image ref={foundationLogo} src="/assets/brand/jawhar-full-dark.svg" alt="Jawhar — Essence of Levant" width={420} height={131} unoptimized className="mx-auto mt-10 h-auto w-full max-w-[280px] md:max-w-[380px]" />
-        <p className="mx-auto mt-9 max-w-xl text-lg leading-relaxed md:text-xl">Preserving, cultivating and advancing the natural fragrance heritage of the Levant.</p>
+        <h2 className="sr-only">The Foundation</h2>
+        <Image ref={foundationLogo} src="/assets/brand/jawhar-full-dark.svg" alt="Jawhar — Essence of Levant" width={420} height={131} unoptimized className="mx-auto h-auto w-full max-w-[280px] md:max-w-[380px]" />
+        <p className="mx-auto mt-12 max-w-[560px] text-lg leading-relaxed md:text-xl md:leading-loose">Jawhar brings together craftsmanship, agriculture and science in the pursuit of natural fragrance. Rooted in the Levant, our work seeks to advance the art of perfumery while serving the lands and communities that make it possible.</p>
+        <a href="#atarier" aria-label="Discover Atarier" className="mx-auto mt-12 grid size-12 place-items-center rounded-full border border-black/30 transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none">
+          <svg viewBox="0 0 24 24" className="size-5" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
+        </a>
       </section>
 
       {/* Anchor targets for the next design phase. Each pillar will get its own
