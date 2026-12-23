@@ -2,17 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const imageRoot = "/assets/images/";
 const moments = [
-  { name: "First Light", description: "A bright, green impression of orange blossom and the morning orchard.", image: "foundation-blossom.webp", alt: "White citrus blossom", position: "object-center" },
-  { name: "Rose Hour", description: "A soft floral impression inspired by freshly gathered Damask roses.", image: "foundation-people-rose.webp", alt: "Rose held in a grower's hands", position: "object-[50%_75%]" },
-  { name: "Under the Trees", description: "A leafy citrus impression, reminiscent of sunlit groves and warm earth.", image: "foundation-orchard.webp", alt: "Citrus orchard with a wooden ladder", position: "object-center" },
+  { name: "First Light", notes: "Orange blossom · green citrus", description: "A bright, green impression of orange blossom and the morning orchard.", image: "moment-first-light.webp" },
+  { name: "Rose Hour", notes: "Damask rose · soft florals", description: "A soft floral impression inspired by freshly gathered Damask roses.", image: "moment-rose-hour.webp" },
+  { name: "Under the Trees", notes: "Citrus leaf · warm earth", description: "A leafy citrus impression, reminiscent of sunlit groves and warm earth.", image: "moment-under-the-trees.webp" },
 ];
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4";
-const arrowButton = `grid size-12 shrink-0 place-items-center rounded-full border border-black/30 hover:bg-black/5 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent ${focus}`;
 
 function Arrow({ direction }: { direction: "left" | "right" | "up" }) {
   return (
@@ -42,59 +41,115 @@ export function FoundationClosing() {
   );
 }
 
-export function Atarier() {
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const [shopNotice, setShopNotice] = useState(false);
+function MomentHeading() {
+  const band = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
-  const goTo = (index: number) => {
-    const element = track.current;
-    if (!element) return;
-    const next = Math.max(0, Math.min(moments.length - 1, index));
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollTo({ left: next * element.clientWidth, behavior: motion ? "auto" : "smooth" });
-  };
+  useEffect(() => {
+    const region = band.current;
+    const text = heading.current;
+    if (!region || !text) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (motion.matches) {
+        text.style.removeProperty("--moment-offset");
+        return;
+      }
+      const top = region.getBoundingClientRect().top;
+      const viewport = window.innerHeight;
+      // The heading enters at the right and reaches the left gutter as
+      // the editorial band approaches the top of the viewport.
+      const progress = Math.min(1, Math.max(0, (viewport * 0.96 - top) / (viewport * 0.68)));
+      text.style.setProperty("--moment-offset", `${(1 - progress) * region.clientWidth}px`);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <section id="atarier" aria-labelledby="moments-heading" className="mx-auto max-w-[1600px] scroll-mt-[88px] border-t border-black/15 px-6 py-20 md:px-12 md:py-28 lg:px-20">
-      <div className="flex flex-wrap items-end justify-between gap-7">
-        <div>
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em]">Atarier</p>
-          <h2 id="moments-heading" className="max-w-4xl font-serif text-[clamp(3rem,6.5vw,6.8rem)] font-normal leading-[0.98] tracking-[-0.04em]">Discover <em>Jawhar Moments</em></h2>
-        </div>
-        <div className="flex items-center gap-3">
-          <button type="button" className={arrowButton} aria-label="Previous fragrance moment" disabled={active === 0} onClick={() => goTo(active - 1)}><Arrow direction="left" /></button>
-          <button type="button" className={arrowButton} aria-label="Next fragrance moment" disabled={active === moments.length - 1} onClick={() => goTo(active + 1)}><Arrow direction="right" /></button>
-        </div>
+    <div ref={band} className="moment-heading-band overflow-clip bg-[#dfcebc]">
+      <div className="mx-auto max-w-[1600px] px-6 pb-12 pt-5 md:px-12 md:pb-20 md:pt-10 lg:px-20">
+        <h2 ref={heading} id="moments-heading" className="moment-heading font-serif text-[clamp(2.65rem,6.5vw,6.8rem)] font-normal leading-[1.08] tracking-[-0.045em]">
+          <em>Discover</em> <span className="underline decoration-[0.035em] underline-offset-[0.13em]">Jawhar Moments</span>
+        </h2>
       </div>
-      <div role="region" aria-label="Fragrance moments carousel" aria-roledescription="carousel" className="mt-10 md:mt-16">
-        <div ref={track} tabIndex={0} aria-label="Swipe or use arrow keys to explore fragrance moments"
-          onScroll={(e) => { const el = e.currentTarget; setActive(Math.max(0, Math.min(moments.length - 1, Math.round(el.scrollLeft / Math.max(1, el.clientWidth))))); }}
-          onKeyDown={(e) => { if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) { e.preventDefault(); goTo(e.key === "Home" ? 0 : e.key === "End" ? moments.length - 1 : active + (e.key === "ArrowRight" ? 1 : -1)); } }}
-          className={`flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${focus}`}>
-          {moments.map((moment, index) => (
-            <article key={moment.name} aria-roledescription="slide" aria-label={`${index + 1} of ${moments.length}: ${moment.name}`} className="grid w-full shrink-0 snap-start snap-always items-center gap-8 md:grid-cols-[1.15fr_1fr] md:gap-14 lg:gap-24">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#d5ac8a] md:aspect-[5/4]">
-                <Image src={imageRoot + moment.image} alt={moment.alt} fill sizes="(max-width: 767px) 100vw, 55vw" className={`object-cover ${moment.position}`} />
+    </div>
+  );
+}
+
+function MomentInformation({ moment }: { moment: (typeof moments)[number] }) {
+  return (
+    <>
+      <h3 className="font-serif text-[clamp(1.3rem,2.2vw,2.25rem)] italic leading-tight tracking-[-0.025em] text-[#541039]">{moment.name}</h3>
+      <p className="mt-2 text-xs font-medium leading-relaxed text-[#541039]">{moment.notes}</p>
+      <p className="mt-3 text-sm font-light leading-relaxed text-black/80">{moment.description}</p>
+    </>
+  );
+}
+
+export function Atarier() {
+  const [active, setActive] = useState<number | null>(null);
+  const [shopNotice, setShopNotice] = useState(false);
+
+  return (
+    <section id="atarier" aria-labelledby="moments-heading" className="scroll-mt-[88px]">
+      <MomentHeading />
+      <div className="bg-[#f3ebe2]">
+        <div className="mx-auto max-w-[1600px] px-6 py-14 md:px-12 md:py-20 lg:px-20 lg:py-24">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.8fr)] lg:gap-16">
+            <div className="lg:pt-2">
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-[#541039]">The fragrances</p>
+              <h3 className="font-serif text-[clamp(2.7rem,5vw,5.3rem)] italic leading-none tracking-[-0.04em]">Atarier</h3>
+            </div>
+            <div className="min-w-0">
+              <p className="max-w-xl text-lg font-light leading-relaxed md:text-xl">Moments from the Levant, expressed through scent. Discover our first fragrance concepts, inspired by the botanicals and landscapes of our home.</p>
+              <p className="mt-5 text-xs tracking-wide text-black/65">Explore a bottle to discover its fragrance.</p>
+              <div className="moment-bottle-stage mt-8 md:mt-12" role="group" aria-label="Explore fragrance concepts"
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) setActive(null);
+                }}
+                onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(null); }}
+                onKeyDown={(event) => { if (event.key === "Escape") setActive(null); }}>
+                <div className="moment-bottle-row" data-has-active={active !== null}>
+                  {moments.map((moment, index) => (
+                    <div key={moment.name} className="moment-card" data-active={active === index}>
+                      <button type="button" className={`moment-bottle ${focus}`} aria-label={`Discover ${moment.name}: ${moment.notes}`} aria-expanded={active === index}
+                        aria-controls={`moment-description-${index} moment-mobile-description-${index}`}
+                        onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive(index); }}
+                        onFocus={() => setActive(index)}
+                        onClick={() => setActive(index)}>
+                        <Image src={imageRoot + moment.image} alt="" width={480} height={640} sizes="(min-width: 1024px) 19vw, 32vw" className="moment-bottle-image" />
+                      </button>
+                      <div id={`moment-description-${index}`} className="moment-reveal" aria-hidden={active !== index}>
+                        <div className="moment-reveal-content"><MomentInformation moment={moment} /></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="moment-mobile-information" aria-live="polite">
+                  {moments.map((moment, index) => (
+                    <div key={moment.name} id={`moment-mobile-description-${index}`} hidden={active !== index}><MomentInformation moment={moment} /></div>
+                  ))}
+                </div>
               </div>
-              <div className="max-w-md pb-4 md:py-10">
-                <p className="mb-5 text-xs uppercase tracking-[0.15em] text-black/65">Fragrance concept</p>
-                <h3 className="font-serif text-[clamp(2.5rem,4.3vw,4.8rem)] italic leading-tight tracking-[-0.035em]">{moment.name}</h3>
-                <p className="mt-5 text-lg font-light leading-relaxed md:text-xl">{moment.description}</p>
-              </div>
-            </article>
-          ))}
+            </div>
+          </div>
+          <div className="mt-9 flex flex-col items-center gap-4 md:mt-14">
+            <button type="button" onClick={() => setShopNotice(true)} className={`inline-flex min-h-14 items-center justify-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Shop the selection <Arrow direction="right" /></button>
+            {shopNotice && <p role="status" className="text-sm text-black/70">Our selection is being prepared. Shopping is not yet available.</p>}
+          </div>
         </div>
-        <div className="mt-6 flex gap-3" aria-label="Choose a fragrance moment">
-          {moments.map((moment, index) => (
-            <button key={moment.name} type="button" aria-label={`Show ${moment.name}`} aria-current={index === active ? "true" : undefined} onClick={() => goTo(index)} className={`group flex min-h-11 flex-1 items-center ${focus}`}><span className={`h-[2px] w-full ${index === active ? "bg-[#541039]" : "bg-black/20 group-hover:bg-black/50"}`} /></button>
-          ))}
-        </div>
-        <p className="sr-only" aria-live="polite">Moment {active + 1} of {moments.length}: {moments[active].name}</p>
-      </div>
-      <div className="mt-8 flex flex-col items-start gap-4 md:mt-12 md:items-center">
-        <button type="button" onClick={() => setShopNotice(true)} className={`inline-flex min-h-14 items-center justify-center gap-8 border border-black px-7 py-3 text-sm hover:bg-black/5 ${focus}`}>Shop the selection <Arrow direction="right" /></button>
-        {shopNotice && <p role="status" className="text-sm text-black/70">Our selection is being prepared. Shopping is not yet available.</p>}
       </div>
     </section>
   );
