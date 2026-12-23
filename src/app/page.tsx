@@ -281,9 +281,6 @@ export default function Home() {
 
         <FoundationGallery />
         <FoundationClosing />
-        <a href="#atarier" aria-label="Discover Atarier" className="relative z-10 mx-auto mt-12 grid size-12 place-items-center rounded-full border border-black/30 transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none md:mt-28">
-          <svg viewBox="0 0 24 24" className="size-5" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
-        </a>
       </section>
 
       <Atarier />
