@@ -144,15 +144,15 @@ export default function Home() {
       </section>
 
       <section id="foundation" className="relative isolate mx-auto max-w-[1600px] scroll-mt-[88px] overflow-hidden px-6 pb-24 pt-24 md:px-12 md:pb-36 md:pt-32 lg:px-20">
-        <div className="relative grid gap-10 md:grid-cols-12 md:gap-12">
-          <div ref={foundationLogo} className="relative min-w-0 md:col-span-7">
+        <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div ref={foundationLogo} className="relative min-w-0 lg:col-span-7">
             <Image src="/assets/brand/jawhar-dark.svg" alt="Jawhar" width={144} height={30} unoptimized className="mb-8 h-auto w-[112px] md:w-[132px]" />
-            <h2 className="font-serif text-[clamp(3.4rem,7.5vw,8rem)] font-normal leading-[0.97] tracking-[-0.045em]">
+            <h2 className="font-serif text-[clamp(3rem,7.5vw,8rem)] font-normal leading-[0.97] tracking-[-0.045em]">
               <span className="block italic">Essence</span>
               <span className="block">of Levant</span>
             </h2>
           </div>
-          <div className="relative self-center md:col-span-5 md:pt-12">
+          <div className="relative min-w-0 self-center lg:col-span-5 lg:pt-12">
             <p className="max-w-[520px] font-sans text-lg font-light leading-[1.85] tracking-[0.005em] md:text-xl lg:text-[1.4rem]">
               Jawhar brings together craftsmanship, agriculture and science in the pursuit of natural fragrance. Rooted in the Levant, our work seeks to advance the art of perfumery while serving the lands and communities that make it possible.
             </p>
@@ -172,21 +172,13 @@ export default function Home() {
             <path d="M26 85c0 13 7 23 18 27" />
           </svg>
           <figure className="relative z-0 col-span-12 md:col-span-8 md:mt-10">
-            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#d5ac8a]/75">
-              {process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_LANDSCAPE ? (
-                <Image src={process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_LANDSCAPE} alt="The landscape of the Levant" fill sizes="(max-width: 768px) 100vw, 65vw" unoptimized className="object-cover" />
-              ) : (
-                <span className="px-4 text-center text-xs text-black/65 md:text-sm">Landscape photograph</span>
-              )}
+            <div className="relative aspect-square overflow-hidden bg-[#d5ac8a]/75 sm:aspect-[5/4] lg:aspect-[4/3]">
+              <Image src="/assets/images/foundation-orchard.webp" alt="Citrus trees in bloom framing a wooden harvesting ladder" fill sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 62vw, (max-width: 1599px) 60vw, 940px" className="object-cover object-[50%_63%]" />
             </div>
           </figure>
-          <figure className="relative z-0 col-span-8 col-start-5 md:col-span-4 md:col-start-auto md:mt-32">
-            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#955e62]/20">
-              {process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_DETAIL ? (
-                <Image src={process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_DETAIL} alt="A detail of natural fragrance craftsmanship" fill sizes="(max-width: 768px) 65vw, 33vw" unoptimized className="object-cover" />
-              ) : (
-                <span className="px-4 text-center text-xs text-black/65 md:text-sm">Craftsmanship or botanical detail</span>
-              )}
+          <figure className="relative z-0 col-span-9 col-start-4 md:col-span-4 md:col-start-auto md:mt-24 lg:mt-32">
+            <div className="relative aspect-square overflow-hidden bg-[#955e62]/20 md:aspect-[4/5]">
+              <Image src="/assets/images/foundation-blossom.webp" alt="White citrus blossom among green leaves" fill sizes="(max-width: 767px) 70vw, (max-width: 1599px) 30vw, 460px" className="object-cover object-center" />
             </div>
           </figure>
           <svg aria-hidden="true" viewBox="0 0 180 150" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round" strokeLinecap="round" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-32 w-32 -rotate-6 text-[#955e62] opacity-[0.15] md:left-[36%] md:-bottom-16 md:h-44 md:w-52">
