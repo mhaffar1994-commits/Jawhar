@@ -23,7 +23,7 @@ const posterSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_POSTER;
 export default function Home() {
   const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const foundationLogo = useRef<HTMLImageElement>(null);
+  const foundationLogo = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [overContent, setOverContent] = useState(false);
   const [foundationLogoVisible, setFoundationLogoVisible] = useState(false);
@@ -143,11 +143,60 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="foundation" className="mx-auto max-w-4xl scroll-mt-[88px] px-6 py-24 text-center md:py-40">
-        <h2 className="sr-only">The Foundation</h2>
-        <Image ref={foundationLogo} src="/assets/brand/jawhar-full-dark.svg" alt="Jawhar — Essence of Levant" width={420} height={131} unoptimized className="mx-auto h-auto w-full max-w-[280px] md:max-w-[380px]" />
-        <p className="mx-auto mt-12 max-w-[560px] text-lg leading-relaxed md:text-xl md:leading-loose">Jawhar brings together craftsmanship, agriculture and science in the pursuit of natural fragrance. Rooted in the Levant, our work seeks to advance the art of perfumery while serving the lands and communities that make it possible.</p>
-        <a href="#atarier" aria-label="Discover Atarier" className="mx-auto mt-12 grid size-12 place-items-center rounded-full border border-black/30 transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none">
+      <section id="foundation" className="relative isolate mx-auto max-w-[1600px] scroll-mt-[88px] overflow-hidden px-6 pb-24 pt-24 md:px-12 md:pb-36 md:pt-32 lg:px-20">
+        <div className="relative grid gap-10 md:grid-cols-12 md:gap-12">
+          <div ref={foundationLogo} className="relative min-w-0 md:col-span-7">
+            <Image src="/assets/brand/jawhar-dark.svg" alt="Jawhar" width={144} height={30} unoptimized className="mb-8 h-auto w-[112px] md:w-[132px]" />
+            <h2 className="font-serif text-[clamp(3.4rem,7.5vw,8rem)] font-normal leading-[0.97] tracking-[-0.045em]">
+              <span className="block italic">Essence</span>
+              <span className="block">of Levant</span>
+            </h2>
+          </div>
+          <div className="relative self-center md:col-span-5 md:pt-12">
+            <p className="max-w-[520px] text-lg font-normal leading-[1.8] md:text-xl lg:text-[1.4rem]">
+              Jawhar brings together craftsmanship, agriculture and science in the pursuit of natural fragrance. Rooted in the Levant, our work seeks to advance the art of perfumery while serving the lands and communities that make it possible.
+            </p>
+          </div>
+        </div>
+
+        <div className="relative mt-16 grid grid-cols-12 items-start gap-x-4 gap-y-8 md:mt-24 md:gap-x-10 lg:mt-32">
+          {/* Original, decorative line motifs: botanical, drop and distillation.
+              These sit behind the photographic composition, not over the copy. */}
+          <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="0.85" className="pointer-events-none absolute -top-20 left-[5%] -z-10 h-44 w-44 -rotate-12 text-[#955e62] opacity-[0.15] md:-top-28 md:h-64 md:w-64">
+            <path d="M60 57C31 36 36 11 60 8C84 11 89 36 60 57ZM60 57C91 35 114 46 111 69C105 93 79 92 60 57ZM60 57C87 81 83 110 60 112C37 110 33 81 60 57ZM60 57C32 93 6 91 9 69C12 45 33 36 60 57Z" />
+            <circle cx="60" cy="59" r="10" /><circle cx="60" cy="59" r="4" />
+            <path d="M52 52 43 32M68 52 77 32M68 66 87 73M52 66 33 73M60 70v20" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 100 140" fill="none" stroke="currentColor" strokeWidth="0.8" className="pointer-events-none absolute right-[10%] -top-10 -z-10 h-24 w-20 rotate-12 text-[#955e62] opacity-[0.17] md:-top-12 md:h-44 md:w-32">
+            <path d="M50 8C38 30 12 57 12 84a38 38 0 0 0 76 0C88 57 62 30 50 8Z" />
+            <path d="M26 85c0 13 7 23 18 27" />
+          </svg>
+          <figure className="relative z-0 col-span-12 md:col-span-8 md:mt-10">
+            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#d5ac8a]/75">
+              {process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_LANDSCAPE ? (
+                <Image src={process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_LANDSCAPE} alt="The landscape of the Levant" fill sizes="(max-width: 768px) 100vw, 65vw" unoptimized className="object-cover" />
+              ) : (
+                <span className="px-4 text-center text-xs text-black/65 md:text-sm">Landscape photograph</span>
+              )}
+            </div>
+          </figure>
+          <figure className="relative z-0 col-span-8 col-start-5 md:col-span-4 md:col-start-auto md:mt-32">
+            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#955e62]/20">
+              {process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_DETAIL ? (
+                <Image src={process.env.NEXT_PUBLIC_JAWHAR_FOUNDATION_DETAIL} alt="A detail of natural fragrance craftsmanship" fill sizes="(max-width: 768px) 65vw, 33vw" unoptimized className="object-cover" />
+              ) : (
+                <span className="px-4 text-center text-xs text-black/65 md:text-sm">Craftsmanship or botanical detail</span>
+              )}
+            </div>
+          </figure>
+          <svg aria-hidden="true" viewBox="0 0 180 150" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round" strokeLinecap="round" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-32 w-32 -rotate-6 text-[#955e62] opacity-[0.15] md:left-[36%] md:-bottom-16 md:h-44 md:w-52">
+            <path d="M19 109v-23c0-15 12-26 29-26s29 11 29 26v23c0 7-12 13-29 13s-29-6-29-13Z" />
+            <path d="M19 86c0 7 13 12 29 12s29-5 29-12M32 62V50c0-6 7-12 16-12s16 6 16 12v12M39 39V26h17v13" />
+            <path d="M48 26V18c0-8 9-12 16-7l49 30c9 6 14 11 14 21v7M110 43l11 29M120 72h21v31h-21zM127 103v9" />
+            <path d="M124 114c0 5-9 10-9 18 0 4 5 6 13 6s13-2 13-6c0-8-8-13-8-18M30 123v9M66 123v9M16 134h64" />
+          </svg>
+        </div>
+        <a href="#atarier" aria-label="Discover Atarier" className="relative z-10 mx-auto mt-12 grid size-12 place-items-center rounded-full border border-black/30 transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none md:mt-28">
           <svg viewBox="0 0 24 24" className="size-5" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
         </a>
       </section>
