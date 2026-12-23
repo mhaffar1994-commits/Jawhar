@@ -23,8 +23,10 @@ const posterSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_POSTER;
 export default function Home() {
   const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const foundationLogo = useRef<HTMLImageElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [overContent, setOverContent] = useState(false);
+  const [foundationLogoVisible, setFoundationLogoVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [videoError, setVideoError] = useState(false);
@@ -32,6 +34,8 @@ export default function Home() {
   useEffect(() => {
     const updateHeader = () => {
       setOverContent((hero.current?.getBoundingClientRect().bottom ?? 0) <= 88);
+      const logoBounds = foundationLogo.current?.getBoundingClientRect();
+      setFoundationLogoVisible(Boolean(logoBounds && logoBounds.top < window.innerHeight && logoBounds.bottom > 0));
     };
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
@@ -56,6 +60,7 @@ export default function Home() {
   }, []);
 
   const solidHeader = overContent || menuOpen;
+  const hideHeader = foundationLogoVisible && !menuOpen;
   const canPlay = Boolean(videoSource) && !videoError;
 
   return (
@@ -63,7 +68,7 @@ export default function Home() {
       <a href="#foundation" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-[#dfcebc] focus:p-3">
         Skip to Foundation
       </a>
-      <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 motion-reduce:transition-none ${solidHeader ? "bg-[#dfcebc] text-black" : "bg-transparent text-white"}`}>
+      <header inert={hideHeader} className={`fixed inset-x-0 top-0 z-40 transition-[opacity,background-color,color] duration-300 motion-reduce:transition-none ${solidHeader ? "bg-[#dfcebc] text-black" : "bg-transparent text-white"} ${hideHeader ? "pointer-events-none opacity-0" : "opacity-100"}`}>
         <div className="relative mx-auto flex h-[88px] max-w-[1600px] items-center justify-center px-6 md:px-12">
           <a href="#top" aria-label="Jawhar homepage" className="absolute left-6 inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 md:left-12" onClick={() => setMenuOpen(false)}>
             <Image src={solidHeader ? "/assets/brand/jawhar-dark.svg" : "/assets/brand/jawhar-white.svg"} alt="Jawhar" width={144} height={30} unoptimized priority className="h-auto w-[118px] lg:w-[144px]" />
@@ -140,7 +145,7 @@ export default function Home() {
 
       <section id="foundation" className="mx-auto max-w-4xl scroll-mt-[88px] px-6 py-24 text-center md:py-40">
         <h2 className="text-xs font-medium tracking-[0.16em] uppercase">The Foundation</h2>
-        <Image src="/assets/brand/jawhar-full-dark.svg" alt="Jawhar — Essence of Levant" width={420} height={131} unoptimized className="mx-auto mt-10 h-auto w-full max-w-[280px] md:max-w-[380px]" />
+        <Image ref={foundationLogo} src="/assets/brand/jawhar-full-dark.svg" alt="Jawhar — Essence of Levant" width={420} height={131} unoptimized className="mx-auto mt-10 h-auto w-full max-w-[280px] md:max-w-[380px]" />
         <p className="mx-auto mt-9 max-w-xl text-lg leading-relaxed md:text-xl">Preserving, cultivating and advancing the natural fragrance heritage of the Levant.</p>
       </section>
 
