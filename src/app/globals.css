@@ -95,3 +95,15 @@
     transition: none;
   }
 }
+
+/* Delicate editorial italic, scoped to the Foundation quotation. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/assets/fonts/cormorant-garamond-italic.woff") format("woff");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.foundation-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}

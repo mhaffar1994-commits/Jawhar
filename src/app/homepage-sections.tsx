@@ -32,10 +32,10 @@ export function FoundationClosing() {
           <path d="M50 8C38 30 12 57 12 84a38 38 0 0 0 76 0C88 57 62 30 50 8Z" />
           <path d="M26 85c0 13 7 23 18 27" />
         </svg>
-        <blockquote className="font-serif text-[clamp(2.5rem,4.4vw,5rem)] font-normal italic leading-[1.12] tracking-[-0.035em]">
+        <blockquote className="foundation-quote text-[clamp(2.5rem,4.4vw,5rem)] font-normal italic leading-[1.12] tracking-[-0.025em]">
           <p>“What we draw from the land, we seek to give back through our craft.”</p>
         </blockquote>
-        <figcaption className="mt-7 text-sm tracking-wide">— Jawhar</figcaption>
+        <figcaption className="mt-7 text-sm tracking-wide">— Zouhair Jawhar</figcaption>
       </figure>
     </section>
   );
