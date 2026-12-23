@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { Atarier, Footer, FoundationClosing, Newsletter } from "./homepage-sections";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
@@ -11,7 +13,6 @@ const navigation = [
 ];
 
 const pillars = [
-  { id: "atarier", title: "Atarier", action: "Shop the selection" },
   { id: "agriculture", title: "Agriculture", action: "Experience the land" },
   { id: "academia", title: "Academia", action: "Support the Foundation" },
 ];
@@ -189,9 +190,9 @@ export default function Home() {
       </a>
       <header inert={hideHeader} className={`fixed inset-x-0 top-0 z-40 transition-[opacity,background-color,color] duration-300 motion-reduce:transition-none ${solidHeader ? "bg-[#dfcebc] text-black" : "bg-transparent text-white"} ${hideHeader ? "pointer-events-none opacity-0" : "opacity-100"}`}>
         <div className="relative mx-auto flex h-[88px] max-w-[1600px] items-center justify-center px-6 md:px-12">
-          <a href="#top" aria-label="Jawhar homepage" className="absolute left-6 inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 md:left-12" onClick={() => setMenuOpen(false)}>
+          <Link href="/" aria-label="Jawhar homepage" className="absolute left-6 inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 md:left-12" onClick={() => setMenuOpen(false)}>
             <Image src={solidHeader ? "/assets/brand/jawhar-dark.svg" : "/assets/brand/jawhar-white.svg"} alt="Jawhar" width={144} height={30} unoptimized priority className="h-auto w-[118px] lg:w-[144px]" />
-          </a>
+          </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium md:flex lg:gap-11">
             {navigation.map(({ label, href }) => (
               <a key={href} href={href} className="underline-offset-8 hover:underline focus-visible:underline">{label}</a>
@@ -279,10 +280,13 @@ export default function Home() {
         </div>
 
         <FoundationGallery />
+        <FoundationClosing />
         <a href="#atarier" aria-label="Discover Atarier" className="relative z-10 mx-auto mt-12 grid size-12 place-items-center rounded-full border border-black/30 transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none md:mt-28">
           <svg viewBox="0 0 24 24" className="size-5" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
         </a>
       </section>
+
+      <Atarier />
 
       {/* Anchor targets for the next design phase. Each pillar will get its own
           approved editorial content and a functioning discovery experience. */}
@@ -295,6 +299,9 @@ export default function Home() {
           </section>
         ))}
       </div>
+      <Newsletter />
+      <Footer />
     </main>
   );
 }
+
