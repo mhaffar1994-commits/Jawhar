@@ -144,6 +144,7 @@ export default function Home() {
   const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const foundationLogo = useRef<HTMLDivElement>(null);
+  const foundationHeading = useRef<HTMLHeadingElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [overContent, setOverContent] = useState(false);
   const [foundationLogoVisible, setFoundationLogoVisible] = useState(false);
@@ -152,17 +153,30 @@ export default function Home() {
   const [videoError, setVideoError] = useState(false);
 
   useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateHeader = () => {
       setOverContent((hero.current?.getBoundingClientRect().bottom ?? 0) <= 88);
       const logoBounds = foundationLogo.current?.getBoundingClientRect();
       setFoundationLogoVisible(Boolean(logoBounds && logoBounds.top < window.innerHeight && logoBounds.bottom > 0));
+      const heading = foundationHeading.current;
+      if (heading) {
+        if (motionPreference.matches) {
+          heading.style.removeProperty("opacity");
+        } else {
+          const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.98 - heading.getBoundingClientRect().top) / (window.innerHeight * 0.42)));
+          // Smooth, reversible fade driven by scroll position rather than a timer.
+          heading.style.opacity = String(progress * progress * (3 - 2 * progress));
+        }
+      }
     };
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
     window.addEventListener("resize", updateHeader);
+    motionPreference.addEventListener("change", updateHeader);
     return () => {
       window.removeEventListener("scroll", updateHeader);
       window.removeEventListener("resize", updateHeader);
+      motionPreference.removeEventListener("change", updateHeader);
     };
   }, []);
 
@@ -265,7 +279,7 @@ export default function Home() {
         <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div ref={foundationLogo} className="relative min-w-0 lg:col-span-7">
             <Image src="/assets/brand/jawhar-dark.svg" alt="Jawhar" width={144} height={30} unoptimized className="mb-8 h-auto w-[112px] md:w-[132px]" />
-            <h2 className="font-serif text-[clamp(3rem,7.5vw,8rem)] font-normal leading-[0.97] tracking-[-0.045em]">
+            <h2 ref={foundationHeading} className="font-serif text-[clamp(3rem,7.5vw,8rem)] font-normal leading-[0.97] tracking-[-0.045em]">
               <span className="block italic">Essence</span>
               <span className="block">of Levant</span>
             </h2>
