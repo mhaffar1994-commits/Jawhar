@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Agriculture, Atarier, Footer, FoundationClosing, Newsletter } from "./homepage-sections";
+import { Academia, Agriculture, Atarier, Footer, FoundationClosing, Newsletter } from "./homepage-sections";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
@@ -10,10 +10,6 @@ const navigation = [
   { label: "Shop", href: "#atarier" },
   { label: "Experience", href: "#agriculture" },
   { label: "Support", href: "#academia" },
-];
-
-const pillars = [
-  { id: "academia", title: "Academia", action: "Support the Foundation" },
 ];
 
 // The supplied Jawhar hero film is bundled locally; environment overrides remain optional.
@@ -297,17 +293,7 @@ export default function Home() {
       <Atarier />
       <Agriculture />
 
-      {/* Anchor targets for the next design phase. Each pillar will get its own
-          approved editorial content and a functioning discovery experience. */}
-      <div className="mx-auto max-w-6xl px-6 pb-16 md:px-12">
-        {pillars.map(({ id, title, action }) => (
-          <section key={id} id={id} className="scroll-mt-[88px] border-t border-black/15 py-14 md:py-20">
-            <h2 className="font-serif text-4xl md:text-6xl">{title}</h2>
-            <p className="mt-4 text-lg">{action}</p>
-            <p className="mt-2 text-sm text-black/65">Content to be developed.</p>
-          </section>
-        ))}
-      </div>
+      <Academia />
       <Newsletter />
       <Footer />
     </main>

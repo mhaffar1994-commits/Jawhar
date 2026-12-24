@@ -186,6 +186,113 @@ export function Agriculture() {
   );
 }
 
+const partnershipExamples = [
+  {
+    organisation: "USEK",
+    name: "Holy Spirit University of Kaslik",
+    field: "Botanical research & knowledge exchange",
+    description: "A potential research collaboration exploring the Levant’s aromatic plants, the science of extraction and opportunities for students and researchers to contribute to the field of natural fragrance.",
+  },
+  {
+    organisation: "FAO",
+    name: "Food and Agriculture Organization",
+    field: "Sustainable agriculture & rural livelihoods",
+    description: "An illustrative initiative to explore responsible cultivation, the resilience of aromatic crops and opportunities to support the communities that steward the region’s botanical resources.",
+  },
+  {
+    organisation: "Syrian Ministry of Culture",
+    name: "Cultural heritage",
+    field: "Preserving the living heritage of fragrance",
+    description: "A potential collaboration to document the traditions of perfumery, botanical craftsmanship and cultural knowledge that have been passed from one generation to the next.",
+  },
+];
+
+const collaborationEmail = process.env.NEXT_PUBLIC_JAWHAR_COLLABORATION_EMAIL?.trim();
+
+export function Academia() {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [contactNotice, setContactNotice] = useState(false);
+
+  const goTo = (index: number) => {
+    const element = track.current;
+    if (!element) return;
+    const next = Math.max(0, Math.min(partnershipExamples.length - 1, index));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollTo({ left: next * element.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  return (
+    <section id="academia" aria-labelledby="academia-heading" className="scroll-mt-[88px] bg-[#f3ebe2]">
+      <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-12 md:py-24 lg:px-20 lg:py-28">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-24">
+          <div>
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.16em] text-[#541039]">Academia</p>
+            <h2 id="academia-heading" className="font-serif text-[clamp(3rem,5.5vw,6rem)] font-normal leading-[1.02] tracking-[-0.045em]">Knowledge through <em>collaboration.</em></h2>
+          </div>
+          <p className="max-w-lg text-lg font-light leading-relaxed md:text-xl">Bringing together research, agriculture and cultural heritage to deepen our understanding of natural fragrance and the Levant’s botanical resources.</p>
+        </div>
+        <p className="mt-10 text-sm text-[#541039] md:mt-14">Illustrative partnership concepts for discussion — not confirmed collaborations.</p>
+        <div className="mt-5" role="region" aria-roledescription="carousel" aria-label="Illustrative collaboration concepts">
+          <div ref={track} tabIndex={0} aria-label="Scroll or use arrow keys to explore partnership concepts"
+            onScroll={(event) => {
+              const element = event.currentTarget;
+              setActive(Math.max(0, Math.min(partnershipExamples.length - 1, Math.round(element.scrollLeft / Math.max(1, element.clientWidth)))));
+            }}
+            onKeyDown={(event) => {
+              if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+              event.preventDefault();
+              goTo(event.key === "Home" ? 0 : event.key === "End" ? partnershipExamples.length - 1 : active + (event.key === "ArrowRight" ? 1 : -1));
+            }}
+            className={`flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain border-y border-[#541039]/25 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${focus}`}>
+            {partnershipExamples.map((example, index) => (
+              <article key={example.organisation} aria-roledescription="slide" aria-label={`${index + 1} of ${partnershipExamples.length}: ${example.organisation}`}
+                className="grid w-full shrink-0 snap-start snap-always items-center gap-8 py-10 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] md:gap-14 md:py-16 lg:gap-24 lg:py-20">
+                <div className="min-w-0 text-[#541039]">
+                  <h3 className="font-serif text-[clamp(2.9rem,5.4vw,6.1rem)] font-normal leading-[0.99] tracking-[-0.045em]">{example.organisation}</h3>
+                  <p className="mt-4 text-sm leading-relaxed">{example.name}</p>
+                </div>
+                <div className="max-w-xl md:border-l md:border-[#541039]/25 md:pl-10 lg:pl-14">
+                  <h4 className="font-serif text-[clamp(1.7rem,2.8vw,2.8rem)] italic leading-tight tracking-[-0.025em]">{example.field}</h4>
+                  <p className="mt-5 text-lg font-light leading-relaxed">{example.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-5">
+            <div className="flex flex-1 items-center gap-3" aria-label="Choose a partnership concept">
+              {partnershipExamples.map((example, index) => (
+                <button key={example.organisation} type="button" aria-label={`Show ${example.organisation}`} aria-current={active === index ? "true" : undefined} onClick={() => goTo(index)} className={`group flex min-h-11 flex-1 items-center ${focus}`}>
+                  <span className={`h-[2px] w-full ${active === index ? "bg-[#541039]" : "bg-[#541039]/20 group-hover:bg-[#541039]/45"}`} />
+                </button>
+              ))}
+            </div>
+            <div className="flex shrink-0 items-center gap-2 text-[#541039]">
+              <button type="button" aria-label="Previous partnership concept" disabled={active === 0} onClick={() => goTo(active - 1)} className={`grid size-11 place-items-center rounded-full border border-[#541039]/35 hover:bg-[#541039]/5 disabled:opacity-30 disabled:hover:bg-transparent ${focus}`}><Arrow direction="left" /></button>
+              <button type="button" aria-label="Next partnership concept" disabled={active === partnershipExamples.length - 1} onClick={() => goTo(active + 1)} className={`grid size-11 place-items-center rounded-full border border-[#541039]/35 hover:bg-[#541039]/5 disabled:opacity-30 disabled:hover:bg-transparent ${focus}`}><Arrow direction="right" /></button>
+            </div>
+          </div>
+          <p className="sr-only" aria-live="polite">{partnershipExamples[active].organisation}</p>
+        </div>
+        <div className="mt-14 grid gap-6 border-t border-[#541039]/20 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12 md:pt-14 lg:mt-20">
+          <div>
+            <h3 className="font-serif text-[clamp(2.2rem,3.5vw,4rem)] font-normal italic leading-tight tracking-[-0.03em]">Collaborate with Jawhar.</h3>
+            <p className="mt-4 max-w-xl text-lg font-light leading-relaxed">We welcome universities, development organisations and cultural institutions to explore research and heritage initiatives with us.</p>
+          </div>
+          <div className="md:max-w-[280px]">
+            {collaborationEmail ? (
+              <a href={`mailto:${collaborationEmail}?subject=Jawhar%20collaboration%20enquiry`} className={`inline-flex min-h-14 items-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></a>
+            ) : (
+              <button type="button" onClick={() => setContactNotice(true)} className={`inline-flex min-h-14 items-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></button>
+            )}
+            {contactNotice && <p role="status" className="mt-3 text-sm leading-relaxed text-[#541039]">Collaboration enquiries will open when our contact channel is confirmed.</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Newsletter() {
   const [preview, setPreview] = useState(false);
   return (
