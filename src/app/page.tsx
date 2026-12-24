@@ -17,9 +17,9 @@ const pillars = [
   { id: "academia", title: "Academia", action: "Support the Foundation" },
 ];
 
-// Set this to a public video path or HTTPS URL when approved footage is ready.
-const videoSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_VIDEO;
-const posterSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_POSTER;
+// The supplied Jawhar hero film is bundled locally; environment overrides remain optional.
+const videoSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_VIDEO || "/assets/video/jawhar-hero.mp4";
+const posterSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_POSTER || "/assets/video/jawhar-hero-poster.webp";
 
 const foundationPhotos = {
   people: [
@@ -222,7 +222,7 @@ export default function Home() {
         )}
       </header>
 
-      <section id="top" ref={hero} aria-label="Jawhar — Essence of Levant" className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#39352f] text-white">
+      <section id="top" ref={hero} aria-label="Jawhar — Essence of Levant" className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#39352f] bg-cover bg-center text-white" style={{ backgroundImage: `url("${posterSource}")` }}>
         <h1 className="sr-only">Jawhar — Essence of Levant</h1>
         {canPlay ? (
           <>
@@ -240,11 +240,9 @@ export default function Home() {
               aria-label="Jawhar introduction video"
               className="absolute inset-0 -z-20 h-full w-full object-cover"
             />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/30" />
           </>
-        ) : (
-          <p className="max-w-xs px-6 text-center text-sm tracking-wide text-[#dfcebc]/80">Hero video awaiting approved footage</p>
-        )}
+        ) : null}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/30" />
 
         <div className="absolute inset-x-0 bottom-7 flex items-center justify-center px-6 md:bottom-10 md:px-12">
           {canPlay && (
