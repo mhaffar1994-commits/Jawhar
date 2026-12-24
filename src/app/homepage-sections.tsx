@@ -155,6 +155,37 @@ export function Atarier() {
   );
 }
 
+export function Agriculture() {
+  return (
+    <section id="agriculture" aria-labelledby="agriculture-heading" className="mx-auto max-w-[1600px] scroll-mt-[88px] px-6 md:px-12 lg:px-20">
+      <div className="grid items-center gap-10 border-t border-black/15 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-12 md:py-24 lg:gap-24 lg:py-28">
+        <div className="relative z-10 min-w-0 md:py-12">
+          <p className="mb-6 text-xs font-medium uppercase tracking-[0.16em] text-[#541039]">Agriculture</p>
+          <h2 id="agriculture-heading" className="max-w-2xl font-serif text-[clamp(3rem,5.5vw,6rem)] font-normal leading-[1.02] tracking-[-0.045em]">
+            Fragrance begins <em>with the land.</em>
+          </h2>
+          <p className="mt-8 max-w-xl text-lg font-light leading-[1.8] md:text-xl lg:text-[1.35rem]">
+            From the Mediterranean coast to the inland mountains and fertile valleys, the Levant draws its botanical richness from the diversity of its landscapes. Soil, altitude, sunlight and the rhythm of the seasons shape the plants that grow here.
+          </p>
+          <p className="mt-6 max-w-xl text-lg font-light leading-[1.8] md:text-xl lg:text-[1.35rem]">
+            The character of every fragrance begins long before extraction — in the land itself, and in the hands of those who cultivate it. For Jawhar, caring for this living heritage is inseparable from the art of fragrance.
+          </p>
+        </div>
+        <figure className="relative mx-auto w-full max-w-[660px] min-w-0 opacity-[0.46] mix-blend-multiply">
+          <Image
+            src={imageRoot + "levant-botanical-map.webp"}
+            alt="Illustrated botanical map of the Levant showing laurel, lavender, citrus blossom, Damask rose, almond and jojoba."
+            width={1145}
+            height={1374}
+            sizes="(max-width: 767px) 90vw, (max-width: 1600px) 48vw, 660px"
+            className="h-auto w-full object-contain"
+          />
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function Newsletter() {
   const [preview, setPreview] = useState(false);
   return (

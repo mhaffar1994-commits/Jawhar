@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Atarier, Footer, FoundationClosing, Newsletter } from "./homepage-sections";
+import { Agriculture, Atarier, Footer, FoundationClosing, Newsletter } from "./homepage-sections";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
@@ -13,7 +13,6 @@ const navigation = [
 ];
 
 const pillars = [
-  { id: "agriculture", title: "Agriculture", action: "Experience the land" },
   { id: "academia", title: "Academia", action: "Support the Foundation" },
 ];
 
@@ -296,6 +295,7 @@ export default function Home() {
       </section>
 
       <Atarier />
+      <Agriculture />
 
       {/* Anchor targets for the next design phase. Each pillar will get its own
           approved editorial content and a functioning discovery experience. */}
