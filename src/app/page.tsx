@@ -163,7 +163,7 @@ export default function Home() {
         if (motionPreference.matches) {
           heading.style.removeProperty("opacity");
         } else {
-          const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.98 - heading.getBoundingClientRect().top) / (window.innerHeight * 0.42)));
+          const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.98 - heading.getBoundingClientRect().top) / (window.innerHeight * 0.72)));
           // Smooth, reversible fade driven by scroll position rather than a timer.
           heading.style.opacity = String(progress * progress * (3 - 2 * progress));
         }
