@@ -25,7 +25,7 @@ export function FoundationClosing() {
   return (
     <section aria-label="Foundation closing statement" className="relative isolate mt-20 grid items-center gap-10 md:mt-28 md:grid-cols-[1.13fr_1fr] md:gap-14 lg:mt-36 lg:gap-24">
       <div className="relative aspect-[5/3] overflow-hidden bg-[#d5ac8a]">
-        <Image src={imageRoot + "foundation-orchard.webp"} alt="Citrus orchard in the Levant" fill sizes="(max-width: 767px) 100vw, 52vw" className="object-cover object-[50%_43%]" />
+        <Image src={imageRoot + "foundation-orchard-soft.webp"} alt="Citrus orchard in the Levant" fill sizes="(max-width: 767px) 100vw, 52vw" className="object-cover object-[50%_43%]" />
       </div>
       <figure className="relative isolate py-8 md:py-16">
         <svg aria-hidden="true" viewBox="0 0 100 140" fill="none" stroke="currentColor" strokeWidth="0.8" className="pointer-events-none absolute -right-1 -top-6 -z-10 h-40 w-32 rotate-12 text-[#955e62] opacity-[0.17] md:h-56 md:w-44">

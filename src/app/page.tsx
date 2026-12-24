@@ -27,7 +27,7 @@ const foundationPhotos = {
     { src: "/assets/images/foundation-people-rose.webp", alt: "Man holding a pink rose", position: "object-center" },
   ],
   land: [
-    { src: "/assets/images/foundation-orchard.webp", alt: "Citrus trees surrounding a wooden harvesting ladder", position: "object-[50%_63%]" },
+    { src: "/assets/images/foundation-orchard-soft.webp", alt: "Citrus trees surrounding a wooden harvesting ladder", position: "object-[50%_63%]" },
     { src: "/assets/images/foundation-blossom.webp", alt: "White citrus blossom among green leaves", position: "object-center" },
   ],
 };
