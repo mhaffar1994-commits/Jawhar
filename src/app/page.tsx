@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   { label: "Foundation", href: "#foundation" },
-  { label: "Shop", href: "#atarier" },
+  { label: "Shop", href: "/shop" },
   { label: "Experience", href: "#agriculture" },
   { label: "Support", href: "#academia" },
 ];
@@ -204,7 +204,7 @@ export default function Home() {
           </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium md:flex lg:gap-11">
             {navigation.map(({ label, href }) => (
-              <a key={href} href={href} className="underline-offset-8 hover:underline focus-visible:underline">{label}</a>
+              <Link key={href} href={href} className="underline-offset-8 hover:underline focus-visible:underline">{label}</Link>
             ))}
           </nav>
           <button
@@ -225,7 +225,7 @@ export default function Home() {
         {menuOpen && (
           <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-black/15 bg-[#dfcebc] px-6 pb-9 pt-5 text-black md:hidden">
             {navigation.map(({ label, href }) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)} className="block border-b border-black/10 py-4 font-serif text-3xl focus-visible:underline">{label}</a>
+              <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="block border-b border-black/10 py-4 font-serif text-3xl focus-visible:underline">{label}</Link>
             ))}
           </nav>
         )}

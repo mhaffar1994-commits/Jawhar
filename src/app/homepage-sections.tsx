@@ -3,13 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { moments, momentHref } from "./shop/catalogue";
 
 const imageRoot = "/assets/images/";
-const moments = [
-  { name: "First Light", notes: "Orange blossom · green citrus", description: "A bright, green impression of orange blossom and the morning orchard.", image: "moment-first-light.webp" },
-  { name: "Rose Hour", notes: "Damask rose · soft florals", description: "A soft floral impression inspired by freshly gathered Damask roses.", image: "moment-rose-hour.webp" },
-  { name: "Under the Trees", notes: "Citrus leaf · warm earth", description: "A leafy citrus impression, reminiscent of sunlit groves and warm earth.", image: "moment-under-the-trees.webp" },
-];
+
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4";
 
@@ -88,19 +85,19 @@ function MomentHeading() {
   );
 }
 
-function MomentInformation({ moment }: { moment: (typeof moments)[number] }) {
+function MomentInformation({ moment, active }: { moment: (typeof moments)[number]; active: boolean }) {
   return (
     <>
       <h3 className="font-serif text-[clamp(1.3rem,2.2vw,2.25rem)] italic leading-tight tracking-[-0.025em] text-[#541039]">{moment.name}</h3>
       <p className="mt-2 text-xs font-medium leading-relaxed text-[#541039]">{moment.notes}</p>
       <p className="mt-3 text-sm font-light leading-relaxed text-black/80">{moment.description}</p>
+      <Link href={momentHref(moment.slug)} tabIndex={active ? 0 : -1} className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs text-[#541039] underline underline-offset-4">Discover Moment <Arrow direction="right" /></Link>
     </>
   );
 }
 
 export function Atarier() {
   const [active, setActive] = useState<number | null>(null);
-  const [shopNotice, setShopNotice] = useState(false);
 
   return (
     <section id="atarier" aria-labelledby="moments-heading" className="scroll-mt-[88px]">
@@ -132,22 +129,21 @@ export function Atarier() {
                         <Image src={imageRoot + moment.image} alt="" width={480} height={640} sizes="(min-width: 1024px) 19vw, 32vw" className="moment-bottle-image" />
                       </button>
                       <div id={`moment-description-${index}`} className="moment-reveal" aria-hidden={active !== index}>
-                        <div className="moment-reveal-content"><MomentInformation moment={moment} /></div>
+                        <div className="moment-reveal-content"><MomentInformation moment={moment} active={active === index} /></div>
                       </div>
                     </div>
                   ))}
                 </div>
                 <div className="moment-mobile-information" aria-live="polite">
                   {moments.map((moment, index) => (
-                    <div key={moment.name} id={`moment-mobile-description-${index}`} hidden={active !== index}><MomentInformation moment={moment} /></div>
+                    <div key={moment.name} id={`moment-mobile-description-${index}`} hidden={active !== index}><MomentInformation moment={moment} active={active === index} /></div>
                   ))}
                 </div>
               </div>
             </div>
           </div>
           <div className="mt-9 flex flex-col items-center gap-4 md:mt-14">
-            <button type="button" onClick={() => setShopNotice(true)} className={`inline-flex min-h-14 items-center justify-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Shop the selection <Arrow direction="right" /></button>
-            {shopNotice && <p role="status" className="text-sm text-black/70">Our selection is being prepared. Shopping is not yet available.</p>}
+            <Link href="/shop" className={`inline-flex min-h-14 items-center justify-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Shop the selection <Arrow direction="right" /></Link>
           </div>
         </div>
       </div>
@@ -317,10 +313,10 @@ export function Newsletter() {
 }
 
 const footerNavigation = [
-  ["Foundation", "#foundation"],
-  ["Shop", "#atarier"],
-  ["Experience", "#agriculture"],
-  ["Support", "#academia"],
+  ["Foundation", "/#foundation"],
+  ["Shop", "/shop"],
+  ["Experience", "/#agriculture"],
+  ["Support", "/#academia"],
 ];
 
 export function Footer() {
@@ -336,7 +332,7 @@ export function Footer() {
           </div>
           <nav aria-label="Footer navigation">
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Explore</h2>
-            <ul className="space-y-3 text-base">{footerNavigation.map(([label, href]) => <li key={href}><a href={href} className={`underline-offset-4 hover:underline ${focus}`}>{label}</a></li>)}</ul>
+            <ul className="space-y-3 text-base">{footerNavigation.map(([label, href]) => <li key={href}><Link href={href} className={`underline-offset-4 hover:underline ${focus}`}>{label}</Link></li>)}</ul>
           </nav>
           <div>
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Connect</h2>

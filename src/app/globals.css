@@ -107,3 +107,38 @@
 .foundation-quote {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
+
+/* Editorial shop: panel emphasis and matching imagery on route arrival. */
+.shop-triptych-panel {
+  flex: 1 1 0;
+  transition: flex-grow 650ms cubic-bezier(.22,.61,.36,1);
+}
+.shop-panel-image {
+  transition: transform 750ms cubic-bezier(.22,.61,.36,1);
+}
+@media (min-width: 768px) and (hover: hover) {
+  .shop-triptych > .shop-triptych-panel:hover,
+  .shop-triptych > .shop-triptych-panel:focus-visible {
+    flex-grow: 1.17;
+  }
+  .shop-triptych-panel:hover .shop-panel-image,
+  .shop-triptych-panel:focus-visible .shop-panel-image {
+    transform: scale(1.035);
+  }
+}
+@keyframes shop-hero-arrival {
+  from { opacity: .6; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shop-copy-arrival {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.shop-hero-image { animation: shop-hero-arrival 850ms ease-out both; }
+.shop-hero-copy { animation: shop-copy-arrival 700ms 100ms ease-out both; }
+.shop-bag::backdrop { background: rgb(27 17 20 / 48%); }
+html:has(.shop-bag[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .shop-triptych-panel, .shop-panel-image { transition: none; }
+  .shop-hero-image, .shop-hero-copy { animation: none; }
+}
