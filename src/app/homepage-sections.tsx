@@ -331,7 +331,12 @@ export function Footer() {
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Connect</h2>
             <ul className="space-y-3 text-base">
               <li>
-                <a href={`mailto:${foundationEmail}`} className={`text-sm [overflow-wrap:anywhere] underline-offset-4 hover:underline ${focus}`}>{foundationEmail.split("@")[0]}@<wbr />{foundationEmail.split("@")[1]}</a>
+                <a href={`mailto:${foundationEmail}`} aria-label={`Email Jawhar at ${foundationEmail}`} title={foundationEmail} className={`inline-flex min-h-11 min-w-11 items-center justify-start hover:opacity-75 ${focus}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                </a>
               </li>
               <li>
                 <a href={instagramUrl} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
