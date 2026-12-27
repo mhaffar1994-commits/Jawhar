@@ -331,7 +331,7 @@ export function Footer() {
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Connect</h2>
             <ul className="space-y-3 text-base">
               <li>
-                <a href={`mailto:${foundationEmail}`} className={`[overflow-wrap:anywhere] underline-offset-4 hover:underline ${focus}`}>{foundationEmail}</a>
+                <a href={`mailto:${foundationEmail}`} className={`text-sm [overflow-wrap:anywhere] underline-offset-4 hover:underline ${focus}`}>{foundationEmail.split("@")[0]}@<wbr />{foundationEmail.split("@")[1]}</a>
               </li>
               <li>
                 <a href={instagramUrl} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
