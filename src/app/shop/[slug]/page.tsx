@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMoment, moments } from "../catalogue";
+import { getMoment, moments, momentHref } from "../catalogue";
+import { pageMetadata } from "../../site-info";
 import { EditorialSections, ExpositionHero, PurchaseModule, RelatedMoments } from "../shop-components";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -11,7 +12,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const moment = getMoment(slug);
-  return moment ? { title: `${moment.name} — Jawhar`, description: moment.description } : { title: "Moment not found — Jawhar" };
+  return moment
+    ? pageMetadata(momentHref(moment.slug), `${moment.name} — Jawhar`, moment.description, { url: moment.hero.src, alt: moment.hero.alt })
+    : { title: "Moment not found — Jawhar" };
 }
 export default async function ExpositionPage({ params }: Props) {
   const { slug } = await params;

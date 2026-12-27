@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { moments, momentHref } from "./shop/catalogue";
+import { foundationEmail, instagramUrl, linkedinUrl } from "./site-info";
 
 const imageRoot = "/assets/images/";
 
@@ -203,12 +204,9 @@ const partnershipExamples = [
   },
 ];
 
-const collaborationEmail = process.env.NEXT_PUBLIC_JAWHAR_COLLABORATION_EMAIL?.trim();
-
 export function Academia() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [contactNotice, setContactNotice] = useState(false);
 
   const goTo = (index: number) => {
     const element = track.current;
@@ -276,12 +274,7 @@ export function Academia() {
             <p className="mt-4 max-w-xl text-lg font-light leading-relaxed">We welcome universities, development organisations and cultural institutions to explore research and heritage initiatives with us.</p>
           </div>
           <div className="md:max-w-[280px]">
-            {collaborationEmail ? (
-              <a href={`mailto:${collaborationEmail}?subject=Jawhar%20collaboration%20enquiry`} className={`inline-flex min-h-14 items-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></a>
-            ) : (
-              <button type="button" onClick={() => setContactNotice(true)} className={`inline-flex min-h-14 items-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></button>
-            )}
-            {contactNotice && <p role="status" className="mt-3 text-sm leading-relaxed text-[#541039]">Collaboration enquiries will open when our contact channel is confirmed.</p>}
+            <a href={`mailto:${foundationEmail}?subject=Jawhar%20collaboration%20enquiry`} className={`inline-flex min-h-14 items-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></a>
           </div>
         </div>
       </div>
@@ -334,10 +327,32 @@ export function Footer() {
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Explore</h2>
             <ul className="space-y-3 text-base">{footerNavigation.map(([label, href]) => <li key={href}><Link href={href} className={`underline-offset-4 hover:underline ${focus}`}>{label}</Link></li>)}</ul>
           </nav>
-          <div>
+          <div className="min-w-0">
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Connect</h2>
             <ul className="space-y-3 text-base">
-              {["Contact", "Instagram", "Facebook"].map(label => <li key={label}><span aria-disabled="true">{label} <span className="text-xs opacity-75">— coming soon</span></span></li>)}
+              <li>
+                <a href={`mailto:${foundationEmail}`} className={`[overflow-wrap:anywhere] underline-offset-4 hover:underline ${focus}`}>{foundationEmail}</a>
+              </li>
+              <li>
+                <a href={instagramUrl} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-5 shrink-0">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                  </svg>
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href={linkedinUrl} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M7.5 10v7M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
+                    <circle cx="7.5" cy="7" r="0.9" fill="currentColor" stroke="none" />
+                  </svg>
+                  LinkedIn
+                </a>
+              </li>
             </ul>
           </div>
           <div>

@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../site-info";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Botanical Materials — Jawhar",
-  description: "A future catalogue for independent Attars and fragrance creators.",
-};
+export const metadata = pageMetadata(
+  "/shop/botanical-materials",
+  "Botanical Materials — Jawhar",
+  "A future catalogue for independent Attars and fragrance creators.",
+  { url: "/assets/images/shop-craft.webp", alt: "Perfumery workbench and botanical materials" },
+);
 
 export default function BotanicalMaterialsPage() {
   return (
