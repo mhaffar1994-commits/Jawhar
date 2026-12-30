@@ -31,7 +31,7 @@ export const moments = [
     chapters: [
       { title: "The Land", heading: "Where the rose unfolds", copy: "The landscape, light and changing seasons form the setting for a rose in bloom. Phoenix Rose begins with that relationship between plant and place. The precise growing region, cultivation site and soil conditions will be confirmed with the final sourcing story.", image: image("foundation-people-harvest.webp", "Illustrative rose gathering in a garden", "50% 45%") },
       { title: "The Craft", heading: "The fragrance of a flower", copy: "From gathering the blossom to capturing its aromatic material, the concept celebrates the care behind natural perfumery. The actual harvesting and extraction methods will be documented once the product is finalised.", image: craft },
-      { title: "The Moment", heading: "A moment with the rose", copy: "Imagine the softness of petals, the warmth of sunlight and the quiet intimacy of a flower held close. Phoenix Rose is conceived as a personal botanical oil fragrance, a small moment in the life of the rose.", image: image("foundation-people-rose.webp", "A rose held close by hand", "50% 65%") },
+      { title: "The Moment", heading: "A moment with the rose", copy: "Imagine the softness of petals, the warmth of sunlight and the quiet intimacy of a flower held close. Phoenix Rose is conceived as a personal botanical oil fragrance, a small moment in the life of the rose.", image: image("foundation-people-rose-graded.webp", "A rose held close by hand", "50% 65%") },
     ],
     volume: null,
     price: null,

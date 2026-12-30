@@ -19,7 +19,7 @@ const posterSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_POSTER || "/assets/vide
 const foundationPhotos = {
   people: [
     { src: "/assets/images/foundation-people-harvest.webp", alt: "Woman harvesting pink roses", position: "object-[50%_45%]" },
-    { src: "/assets/images/foundation-people-rose.webp", alt: "Man holding a pink rose", position: "object-center" },
+    { src: "/assets/images/foundation-people-rose-graded.webp", alt: "Man holding a pink rose", position: "object-center" },
   ],
   land: [
     { src: "/assets/images/foundation-orchard-soft.webp", alt: "Citrus trees surrounding a wooden harvesting ladder", position: "object-[50%_63%]" },
