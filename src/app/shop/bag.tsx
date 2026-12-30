@@ -114,7 +114,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
                 {moments.filter(moment => bag[moment.slug]).map(moment => (
                   <li key={moment.slug} className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-[#541039]/20 py-6">
                     <Link href={momentHref(moment.slug)} onClick={close} aria-label={`Explore ${moment.name}`} className={`bg-[#f3ebe2] ${focus}`}>
-                      <Image src={"/assets/images/" + moment.image} alt="" width={480} height={640} className="h-full w-full object-contain p-2" />
+                      <Image src={"/assets/images/" + moment.image} alt="" width={1024} height={1536} className="h-full w-full object-contain p-2" />
                     </Link>
                     <div className="min-w-0">
                       <Link href={momentHref(moment.slug)} onClick={close} className={`font-serif text-2xl italic hover:underline ${focus}`}>{moment.name}</Link>

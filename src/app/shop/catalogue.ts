@@ -7,6 +7,7 @@ export type Moment = {
   notes: string;
   description: string;
   image: string;
+  imageAlt: string;
   hero: EditorialImage;
   chapters: readonly EditorialChapter[];
   volume: string | null;
@@ -26,7 +27,8 @@ export const moments = [
     botanical: "Rose",
     notes: "A floral moment",
     description: "A moment devoted to the rose — an invitation to linger with the richness and delicacy of its bloom.",
-    image: "moment-rose-hour.webp",
+    image: "phoenix-rose-lifestyle.webp",
+    imageAlt: "Illustrative Phoenix Rose roll-on applied to the wrist, framed by rose petals",
     hero: rose,
     chapters: [
       { title: "The Land", heading: "Where the rose unfolds", copy: "The landscape, light and changing seasons form the setting for a rose in bloom. Phoenix Rose begins with that relationship between plant and place. The precise growing region, cultivation site and soil conditions will be confirmed with the final sourcing story.", image: image("foundation-people-harvest.webp", "Illustrative rose gathering in a garden", "50% 45%") },
@@ -42,7 +44,8 @@ export const moments = [
     botanical: "Citrus blossom",
     notes: "A luminous blossom moment",
     description: "A moment devoted to citrus blossom — a gentle encounter with the brightness and freshness of a flowering tree.",
-    image: "moment-first-light.webp",
+    image: "neroli-madonna-lifestyle.webp",
+    imageAlt: "Illustrative Neroli Madonna roll-on in a sunlit linen bag beside citrus blossoms",
     hero: citrus,
     chapters: [
       { title: "The Land", heading: "Among the flowering trees", copy: "The image of a citrus orchard evokes the connection between the Mediterranean landscape and fragrant blossoms. The exact origin, growing conditions and cultivation site of the botanical material for Neroli Madonna remain to be confirmed.", image: image("foundation-orchard-soft.webp", "Illustrative citrus orchard and harvesting ladder", "50% 52%") },
@@ -58,7 +61,8 @@ export const moments = [
     botanical: "Lavender",
     notes: "An aromatic floral moment",
     description: "A moment devoted to lavender — an impression of fragrant stems, soft purple flowers and open air.",
-    image: "moment-under-the-trees.webp",
+    image: "lady-lavender-lifestyle.webp",
+    imageAlt: "Illustrative Lady Lavender roll-on standing beside lavender stems in soft purple light",
     hero: lavender,
     chapters: [
       { title: "The Land", heading: "Through the lavender", copy: "Lavender offers a way to encounter the landscape through its aromatic flowers and stems. Our final account of the botanical’s origin, soil, climate and growing conditions will be added once sourcing has been confirmed.", image: lavender },

@@ -81,16 +81,16 @@ export function Triptych({ moments }: { moments: readonly Moment[] }) {
 }
 
 function ProductImage({ moment, sizes, className = "" }: { moment: Moment; sizes: string; className?: string }) {
-  return <Image src={"/assets/images/" + moment.image} alt={`Illustrative bottle design for ${moment.name}`} width={480} height={640} sizes={sizes} className={`h-full w-full object-contain ${className}`} />;
+  return <Image src={"/assets/images/" + moment.image} alt={moment.imageAlt} fill sizes={sizes} className={`object-cover ${className}`} />;
 }
 
 export function ProductCard({ moment }: { moment: Moment }) {
   const { add } = useBag();
   return (
     <article className="min-w-0">
-      <Link href={momentHref(moment.slug)} className={`group relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#dfcebc] p-7 md:p-10 ${focus}`}>
-        <ProductImage moment={moment} sizes="(max-width: 767px) 72vw, 30vw" className="max-h-[340px] max-w-[270px] drop-shadow-[8px_12px_10px_rgba(63,37,27,0.16)] transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
-        <span className="absolute bottom-3 left-3 text-xs text-black/65">Illustrative bottle</span>
+      <Link href={momentHref(moment.slug)} className={`group relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#dfcebc] ${focus}`}>
+        <ProductImage moment={moment} sizes="(max-width: 767px) 72vw, 30vw" className="transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
+        <span className="absolute bottom-3 left-3 bg-[#f3ebe2]/90 px-2 py-1 text-xs text-[#541039]">Illustrative bottle</span>
       </Link>
       <div className="flex flex-col gap-3 pt-5">
         <Link href={momentHref(moment.slug)} className={`self-start font-serif text-3xl italic leading-tight tracking-[-0.02em] underline-offset-4 hover:underline ${focus}`}>{moment.name}</Link>
@@ -176,9 +176,9 @@ export function PurchaseModule({ moment }: { moment: Moment }) {
   return (
     <section id="purchase" aria-labelledby="purchase-heading" className="scroll-mt-[88px] bg-[#f3ebe2]">
       <div className={`${wrap} grid items-start gap-10 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16 md:py-24 lg:gap-24`}>
-        <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-[#dfcebc] p-8 md:min-h-[530px] md:p-12">
-          <ProductImage moment={moment} sizes="(max-width: 767px) 80vw, 42vw" className="max-h-[450px] max-w-[350px] drop-shadow-[9px_14px_12px_rgba(63,37,27,0.16)]" />
-          <p className="absolute bottom-4 left-4 text-xs text-black/65">Illustrative bottle design</p>
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#dfcebc]">
+          <ProductImage moment={moment} sizes="(max-width: 767px) 80vw, 42vw" />
+          <p className="absolute bottom-4 left-4 bg-[#f3ebe2]/90 px-2 py-1 text-xs text-[#541039]">Illustrative bottle design</p>
         </div>
         <div className="min-w-0 md:py-6">
           <p className="mb-4 text-xs uppercase tracking-[0.16em] text-[#541039]">The fragrance</p>
