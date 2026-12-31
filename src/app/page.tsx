@@ -35,7 +35,7 @@ const foundationPhotos: Record<"people" | "land", FoundationPhoto[]> = {
       src: "/assets/images/foundation-people-rose-graded.webp",
       alt: "Man holding a pink rose",
       position: "object-center",
-      caption: { text: "“People staying close to the land results in innovation.”", credit: "— Zuhajr Jawhar, Founder", quotation: true },
+      caption: { text: "“People staying close to the land results in innovation.”", credit: "— Zuhair Jawhar, Founder", quotation: true },
     },
   ],
   land: [
