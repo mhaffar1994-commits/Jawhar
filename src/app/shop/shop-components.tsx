@@ -8,8 +8,8 @@ import { type EditorialChapter, type EditorialImage, type Moment, momentHref, pr
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4";
 const wrap = "mx-auto max-w-[1600px] px-6 md:px-12 lg:px-20";
-const outline = `inline-flex min-h-14 items-center justify-center gap-7 border border-[#541039] px-6 py-3 text-sm text-[#541039] transition-colors hover:bg-[#541039] hover:text-[#dfcebc] motion-reduce:transition-none ${focus}`;
-const filled = `inline-flex min-h-14 items-center justify-center gap-7 bg-[#541039] px-6 py-3 text-sm text-[#f3ebe2] transition-colors hover:bg-[#3b0927] motion-reduce:transition-none ${focus}`;
+const outline = `inline-flex min-h-14 items-center justify-center gap-7 border border-[#967bb6] px-6 py-3 text-sm text-[#49365c] transition-colors hover:bg-[#967bb6] hover:text-black motion-reduce:transition-none ${focus}`;
+const filled = `inline-flex min-h-14 items-center justify-center gap-7 bg-[#967bb6] px-6 py-3 text-sm text-black transition-colors hover:bg-[#a68dc3] motion-reduce:transition-none ${focus}`;
 
 function Arrow() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>;
@@ -71,7 +71,7 @@ export function Triptych({ moments }: { moments: readonly Moment[] }) {
     <section aria-labelledby="shop-heading" className="bg-[#dfcebc]">
       <div className={`${wrap} pb-9 pt-12 text-center md:pb-12 md:pt-16`}>
         <h1 id="shop-heading" className="font-serif text-[clamp(3.5rem,7vw,7rem)] font-normal leading-[0.98] tracking-[-0.045em]">Jawhar <em>Moments</em></h1>
-        <p className="mt-4 font-serif text-[clamp(1.25rem,2.3vw,2rem)] italic text-[#541039]">A moment in the life of a botanical.</p>
+        <p className="mt-4 font-serif text-[clamp(1.25rem,2.3vw,2rem)] italic text-[#49365c]">A moment in the life of a botanical.</p>
       </div>
       <div className="shop-triptych mx-auto flex max-w-[1800px] flex-col gap-1 md:flex-row md:px-1">
         {moments.map(moment => <MomentPanel key={moment.slug} moment={moment} />)}
@@ -90,7 +90,7 @@ export function ProductCard({ moment }: { moment: Moment }) {
     <article className="min-w-0">
       <Link href={momentHref(moment.slug)} className={`group relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#dfcebc] ${focus}`}>
         <ProductImage moment={moment} sizes="(max-width: 767px) 72vw, 30vw" className="transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none" />
-        <span className="absolute bottom-3 left-3 bg-[#f3ebe2]/90 px-2 py-1 text-xs text-[#541039]">Illustrative bottle</span>
+        <span className="absolute bottom-3 left-3 bg-[#f3ebe2]/90 px-2 py-1 text-xs text-[#49365c]">Illustrative bottle</span>
       </Link>
       <div className="flex flex-col gap-3 pt-5">
         <Link href={momentHref(moment.slug)} className={`self-start font-serif text-3xl italic leading-tight tracking-[-0.02em] underline-offset-4 hover:underline ${focus}`}>{moment.name}</Link>
@@ -107,7 +107,7 @@ export function ShopTheMoments({ moments }: { moments: readonly Moment[] }) {
       <div className={`${wrap} py-16 md:py-24 lg:py-28`}>
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <h2 id="product-grid-heading" className="font-serif text-[clamp(3rem,5.5vw,5.5rem)] font-normal leading-[1.03] tracking-[-0.04em]">Shop the <em>Moments.</em></h2>
-          <p className="max-w-sm text-sm leading-relaxed text-[#541039]">Shop preview. Bottle designs, volumes and prices are provisional. No live orders or payments.</p>
+          <p className="max-w-sm text-sm leading-relaxed text-[#49365c]">Shop preview. Bottle designs, volumes and prices are provisional. No live orders or payments.</p>
         </div>
         <div className="mt-10 grid gap-x-7 gap-y-12 md:grid-cols-3 lg:mt-14 lg:gap-x-10">
           {moments.map(moment => <ProductCard key={moment.slug} moment={moment} />)}
@@ -126,7 +126,7 @@ export function BotanicalMaterialsEntry() {
         </div>
         <div>
           <h2 id="materials-heading" className="font-serif text-[clamp(3.2rem,5.4vw,5.8rem)] font-normal leading-[1.02] tracking-[-0.04em]">Botanical <em>Materials</em></h2>
-          <p className="mt-5 font-serif text-2xl italic text-[#541039]">For those who create.</p>
+          <p className="mt-5 font-serif text-2xl italic text-[#49365c]">For those who create.</p>
           <p className="mt-6 max-w-lg text-lg font-light leading-relaxed">An invitation to independent Attars and fragrance creators to explore the botanical materials behind our craft.</p>
           <Link href="/shop/botanical-materials" className={`mt-8 ${outline}`}>Explore Botanical Materials <Arrow /></Link>
         </div>
@@ -153,14 +153,14 @@ export function ExpositionHero({ moment }: { moment: Moment }) {
 export function EditorialSections({ chapters }: { chapters: readonly EditorialChapter[] }) {
   return (
     <div className={`${wrap} pb-16 md:pb-24 lg:pb-28`}>
-      <p className="max-w-2xl border-b border-[#541039]/20 py-6 text-sm leading-relaxed text-[#541039]">Illustrative story and imagery. Botanical provenance, cultivation, extraction methods and product details are awaiting confirmation.</p>
+      <p className="max-w-2xl border-b border-[#967bb6]/20 py-6 text-sm leading-relaxed text-[#49365c]">Illustrative story and imagery. Botanical provenance, cultivation, extraction methods and product details are awaiting confirmation.</p>
       {chapters.map((chapter, index) => (
         <section key={chapter.title} aria-labelledby={`chapter-${index}`} className={`mt-14 grid items-center gap-8 md:mt-24 md:gap-14 lg:mt-32 lg:gap-24 ${index % 2 === 0 ? "md:grid-cols-[1.15fr_0.85fr]" : "md:grid-cols-[0.8fr_1.2fr]"}`}>
           <div className={`relative aspect-[4/5] overflow-hidden bg-[#d5ac8a] md:aspect-[5/4] ${index % 2 === 1 ? "md:order-2" : ""}`}>
             <BotanicalPhoto image={chapter.image} sizes="(max-width: 767px) 100vw, 55vw" />
           </div>
           <div className={index % 2 === 1 ? "md:order-1" : ""}>
-            <p className="mb-5 text-xs uppercase tracking-[0.17em] text-[#541039]">{chapter.title}</p>
+            <p className="mb-5 text-xs uppercase tracking-[0.17em] text-[#49365c]">{chapter.title}</p>
             <h2 id={`chapter-${index}`} className="font-serif text-[clamp(2.7rem,4.8vw,5rem)] italic leading-[1.05] tracking-[-0.04em]">{chapter.heading}</h2>
             <p className="mt-6 max-w-xl text-lg font-light leading-[1.8] md:text-xl">{chapter.copy}</p>
           </div>
@@ -178,24 +178,24 @@ export function PurchaseModule({ moment }: { moment: Moment }) {
       <div className={`${wrap} grid items-start gap-10 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16 md:py-24 lg:gap-24`}>
         <div className="relative aspect-[4/5] overflow-hidden bg-[#dfcebc]">
           <ProductImage moment={moment} sizes="(max-width: 767px) 80vw, 42vw" />
-          <p className="absolute bottom-4 left-4 bg-[#f3ebe2]/90 px-2 py-1 text-xs text-[#541039]">Illustrative bottle design</p>
+          <p className="absolute bottom-4 left-4 bg-[#f3ebe2]/90 px-2 py-1 text-xs text-[#49365c]">Illustrative bottle design</p>
         </div>
         <div className="min-w-0 md:py-6">
-          <p className="mb-4 text-xs uppercase tracking-[0.16em] text-[#541039]">The fragrance</p>
+          <p className="mb-4 text-xs uppercase tracking-[0.16em] text-[#49365c]">The fragrance</p>
           <h2 id="purchase-heading" className="font-serif text-[clamp(3rem,5vw,5rem)] italic leading-none tracking-[-0.04em]">{moment.name}</h2>
           <p className="mt-6 max-w-lg text-lg font-light leading-relaxed">{moment.description} Conceived as a botanical essential oil in a carrier oil; exact formulation to be confirmed.</p>
-          <div className="mt-8 flex flex-wrap justify-between gap-4 border-y border-[#541039]/20 py-5 text-sm"><span>{volumeLabel(moment)}</span><span>{priceLabel(moment)}</span></div>
+          <div className="mt-8 flex flex-wrap justify-between gap-4 border-y border-[#967bb6]/20 py-5 text-sm"><span>{volumeLabel(moment)}</span><span>{priceLabel(moment)}</span></div>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <QuantityControl quantity={quantity} label={`${moment.name} quantity`} onChange={setQuantity} />
             <button type="button" aria-label={`Add to Bag: ${moment.name}`} onClick={() => add(moment.slug, quantity)} className={`min-w-[180px] flex-1 ${filled}`}>Add to Bag <Arrow /></button>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-[#541039]">Shop preview only; no orders or payments can be placed.</p>
-          <div className="mt-8 border-t border-[#541039]/20">
-            <details className="border-b border-[#541039]/20 py-4">
+          <p className="mt-4 text-sm leading-relaxed text-[#49365c]">Shop preview only; no orders or payments can be placed.</p>
+          <div className="mt-8 border-t border-[#967bb6]/20">
+            <details className="border-b border-[#967bb6]/20 py-4">
               <summary className={`cursor-pointer font-medium ${focus}`}>Ingredients &amp; application</summary>
               <p className="mt-4 text-sm leading-relaxed">The intended concept is a single botanical essential oil in a carrier oil. The botanical species, carrier, dilution, ingredient list, safety information and directions for application will be provided before launch. This is not yet an available product.</p>
             </details>
-            <details className="border-b border-[#541039]/20 py-4">
+            <details className="border-b border-[#967bb6]/20 py-4">
               <summary className={`cursor-pointer font-medium ${focus}`}>Delivery &amp; returns</summary>
               <p className="mt-4 text-sm leading-relaxed">Delivery locations, costs, fulfilment timelines and returns policy are to be confirmed. No live orders or shipments are enabled in this preview.</p>
             </details>

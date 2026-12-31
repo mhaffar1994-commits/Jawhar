@@ -89,10 +89,10 @@ function MomentHeading() {
 function MomentInformation({ moment, active }: { moment: (typeof moments)[number]; active: boolean }) {
   return (
     <>
-      <h3 className="font-serif text-[clamp(1.3rem,2.2vw,2.25rem)] italic leading-tight tracking-[-0.025em] text-[#541039]">{moment.name}</h3>
-      <p className="mt-2 text-xs font-medium leading-relaxed text-[#541039]">{moment.notes}</p>
+      <h3 className="font-serif text-[clamp(1.3rem,2.2vw,2.25rem)] italic leading-tight tracking-[-0.025em] text-[#49365c]">{moment.name}</h3>
+      <p className="mt-2 text-xs font-medium leading-relaxed text-[#49365c]">{moment.notes}</p>
       <p className="mt-3 text-sm font-light leading-relaxed text-black/80">{moment.description}</p>
-      <Link href={momentHref(moment.slug)} tabIndex={active ? 0 : -1} className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs text-[#541039] underline underline-offset-4">Discover Moment <Arrow direction="right" /></Link>
+      <Link href={momentHref(moment.slug)} tabIndex={active ? 0 : -1} className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs text-[#49365c] underline underline-offset-4">Discover Moment <Arrow direction="right" /></Link>
     </>
   );
 }
@@ -107,7 +107,7 @@ export function Atarier() {
         <div className="mx-auto max-w-[1600px] px-6 py-14 md:px-12 md:py-20 lg:px-20 lg:py-24">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.8fr)] lg:gap-16">
             <div className="lg:pt-2">
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-[#541039]">The fragrances</p>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-[#49365c]">The fragrances</p>
               <h3 className="font-serif text-[clamp(2.7rem,5vw,5.3rem)] italic leading-none tracking-[-0.04em]">Atarier</h3>
             </div>
             <div className="min-w-0">
@@ -144,7 +144,7 @@ export function Atarier() {
             </div>
           </div>
           <div className="mt-9 flex flex-col items-center gap-4 md:mt-14">
-            <Link href="/shop" className={`inline-flex min-h-14 items-center justify-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Shop the selection <Arrow direction="right" /></Link>
+            <Link href="/shop" className={`inline-flex min-h-14 items-center justify-center gap-8 border border-[#967bb6] px-7 py-3 text-sm text-[#49365c] hover:bg-[#967bb6]/5 ${focus}`}>Shop the selection <Arrow direction="right" /></Link>
           </div>
         </div>
       </div>
@@ -157,7 +157,7 @@ export function Agriculture() {
     <section id="agriculture" aria-labelledby="agriculture-heading" className="mx-auto max-w-[1600px] scroll-mt-[88px] px-6 md:px-12 lg:px-20">
       <div className="grid items-center gap-10 border-t border-black/15 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-12 md:py-24 lg:gap-24 lg:py-28">
         <div className="relative z-10 min-w-0 md:py-12">
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.16em] text-[#541039]">Agriculture</p>
+          <p className="mb-6 text-xs font-medium uppercase tracking-[0.16em] text-[#49365c]">Agriculture</p>
           <h2 id="agriculture-heading" className="max-w-2xl font-serif text-[clamp(3rem,5.5vw,6rem)] font-normal leading-[1.02] tracking-[-0.045em]">
             Fragrance begins <em>with the land.</em>
           </h2>
@@ -221,12 +221,12 @@ export function Academia() {
       <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-12 md:py-24 lg:px-20 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-24">
           <div>
-            <p className="mb-6 text-xs font-medium uppercase tracking-[0.16em] text-[#541039]">Academia</p>
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.16em] text-[#49365c]">Academia</p>
             <h2 id="academia-heading" className="font-serif text-[clamp(3rem,5.5vw,6rem)] font-normal leading-[1.02] tracking-[-0.045em]">Knowledge through <em>collaboration.</em></h2>
           </div>
           <p className="max-w-lg text-lg font-light leading-relaxed md:text-xl">Bringing together research, agriculture and cultural heritage to deepen our understanding of natural fragrance and the Levant’s botanical resources.</p>
         </div>
-        <p className="mt-10 text-sm text-[#541039] md:mt-14">Illustrative partnership concepts for discussion — not confirmed collaborations.</p>
+        <p className="mt-10 text-sm text-[#49365c] md:mt-14">Illustrative partnership concepts for discussion — not confirmed collaborations.</p>
         <div className="mt-5" role="region" aria-roledescription="carousel" aria-label="Illustrative collaboration concepts">
           <div ref={track} tabIndex={0} aria-label="Scroll or use arrow keys to explore partnership concepts"
             onScroll={(event) => {
@@ -238,15 +238,15 @@ export function Academia() {
               event.preventDefault();
               goTo(event.key === "Home" ? 0 : event.key === "End" ? partnershipExamples.length - 1 : active + (event.key === "ArrowRight" ? 1 : -1));
             }}
-            className={`flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain border-y border-[#541039]/25 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${focus}`}>
+            className={`flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain border-y border-[#967bb6]/25 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${focus}`}>
             {partnershipExamples.map((example, index) => (
               <article key={example.organisation} aria-roledescription="slide" aria-label={`${index + 1} of ${partnershipExamples.length}: ${example.organisation}`}
                 className="grid w-full shrink-0 snap-start snap-always items-center gap-8 py-10 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] md:gap-14 md:py-16 lg:gap-24 lg:py-20">
-                <div className="min-w-0 text-[#541039]">
+                <div className="min-w-0 text-[#49365c]">
                   <h3 className="font-serif text-[clamp(2.9rem,5.4vw,6.1rem)] font-normal leading-[0.99] tracking-[-0.045em]">{example.organisation}</h3>
                   <p className="mt-4 text-sm leading-relaxed">{example.name}</p>
                 </div>
-                <div className="max-w-xl md:border-l md:border-[#541039]/25 md:pl-10 lg:pl-14">
+                <div className="max-w-xl md:border-l md:border-[#967bb6]/25 md:pl-10 lg:pl-14">
                   <h4 className="font-serif text-[clamp(1.7rem,2.8vw,2.8rem)] italic leading-tight tracking-[-0.025em]">{example.field}</h4>
                   <p className="mt-5 text-lg font-light leading-relaxed">{example.description}</p>
                 </div>
@@ -257,24 +257,24 @@ export function Academia() {
             <div className="flex flex-1 items-center gap-3" aria-label="Choose a partnership concept">
               {partnershipExamples.map((example, index) => (
                 <button key={example.organisation} type="button" aria-label={`Show ${example.organisation}`} aria-current={active === index ? "true" : undefined} onClick={() => goTo(index)} className={`group flex min-h-11 flex-1 items-center ${focus}`}>
-                  <span className={`h-[2px] w-full ${active === index ? "bg-[#541039]" : "bg-[#541039]/20 group-hover:bg-[#541039]/45"}`} />
+                  <span className={`h-[2px] w-full ${active === index ? "bg-[#967bb6]" : "bg-[#967bb6]/20 group-hover:bg-[#967bb6]/45"}`} />
                 </button>
               ))}
             </div>
-            <div className="flex shrink-0 items-center gap-2 text-[#541039]">
-              <button type="button" aria-label="Previous partnership concept" disabled={active === 0} onClick={() => goTo(active - 1)} className={`grid size-11 place-items-center rounded-full border border-[#541039]/35 hover:bg-[#541039]/5 disabled:opacity-30 disabled:hover:bg-transparent ${focus}`}><Arrow direction="left" /></button>
-              <button type="button" aria-label="Next partnership concept" disabled={active === partnershipExamples.length - 1} onClick={() => goTo(active + 1)} className={`grid size-11 place-items-center rounded-full border border-[#541039]/35 hover:bg-[#541039]/5 disabled:opacity-30 disabled:hover:bg-transparent ${focus}`}><Arrow direction="right" /></button>
+            <div className="flex shrink-0 items-center gap-2 text-[#49365c]">
+              <button type="button" aria-label="Previous partnership concept" disabled={active === 0} onClick={() => goTo(active - 1)} className={`grid size-11 place-items-center rounded-full border border-[#967bb6]/35 hover:bg-[#967bb6]/5 disabled:opacity-30 disabled:hover:bg-transparent ${focus}`}><Arrow direction="left" /></button>
+              <button type="button" aria-label="Next partnership concept" disabled={active === partnershipExamples.length - 1} onClick={() => goTo(active + 1)} className={`grid size-11 place-items-center rounded-full border border-[#967bb6]/35 hover:bg-[#967bb6]/5 disabled:opacity-30 disabled:hover:bg-transparent ${focus}`}><Arrow direction="right" /></button>
             </div>
           </div>
           <p className="sr-only" aria-live="polite">{partnershipExamples[active].organisation}</p>
         </div>
-        <div className="mt-14 grid gap-6 border-t border-[#541039]/20 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12 md:pt-14 lg:mt-20">
+        <div className="mt-14 grid gap-6 border-t border-[#967bb6]/20 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12 md:pt-14 lg:mt-20">
           <div>
             <h3 className="font-serif text-[clamp(2.2rem,3.5vw,4rem)] font-normal italic leading-tight tracking-[-0.03em]">Collaborate with Jawhar.</h3>
             <p className="mt-4 max-w-xl text-lg font-light leading-relaxed">We welcome universities, development organisations and cultural institutions to explore research and heritage initiatives with us.</p>
           </div>
           <div className="md:max-w-[280px]">
-            <a href={`mailto:${foundationEmail}?subject=Jawhar%20collaboration%20enquiry`} className={`inline-flex min-h-14 items-center gap-8 border border-[#541039] px-7 py-3 text-sm text-[#541039] hover:bg-[#541039]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></a>
+            <a href={`mailto:${foundationEmail}?subject=Jawhar%20collaboration%20enquiry`} className={`inline-flex min-h-14 items-center gap-8 border border-[#967bb6] px-7 py-3 text-sm text-[#49365c] hover:bg-[#967bb6]/5 ${focus}`}>Start a conversation <Arrow direction="right" /></a>
           </div>
         </div>
       </div>
@@ -295,7 +295,7 @@ export function Newsletter() {
           <label htmlFor="newsletter-email" className="mb-3 block text-sm">Email address</label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Your email address" aria-describedby="newsletter-privacy" onChange={() => setPreview(false)} className={`min-h-14 min-w-0 flex-1 border border-black/45 bg-transparent px-4 text-base placeholder:text-black/55 ${focus}`} />
-            <button type="submit" className={`min-h-14 shrink-0 bg-[#541039] px-7 text-[#dfcebc] hover:bg-[#541039]/90 ${focus}`}>Subscribe</button>
+            <button type="submit" className={`min-h-14 shrink-0 bg-[#967bb6] px-7 text-black hover:bg-[#967bb6]/90 ${focus}`}>Subscribe</button>
           </div>
           <p id="newsletter-privacy" className="mt-4 text-xs leading-relaxed text-black/70">Newsletter preview only. Your email address is not collected or sent. Privacy policy to be confirmed.</p>
           {preview && <p role="status" className="mt-4 text-sm">Thank you for your interest. Subscription will be available when our newsletter launches; no email was saved.</p>}
@@ -314,12 +314,12 @@ const footerNavigation = [
 
 export function Footer() {
   return (
-    <footer role="contentinfo" className="bg-[#541039] px-6 pb-8 pt-16 text-[#dfcebc] md:px-12 md:pt-24 lg:px-20">
+    <footer role="contentinfo" className="bg-[#967bb6] px-6 pb-8 pt-16 text-black md:px-12 md:pt-24 lg:px-20">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_0.9fr_1fr]">
           <div>
             <Link href="/" aria-label="Jawhar homepage" className={`inline-block max-w-full ${focus}`}>
-              <span aria-hidden="true" className="block h-[52px] w-[250px] max-w-full bg-[#dfcebc] [mask-image:url('/assets/brand/jawhar-white.svg')] [mask-position:left_center] [mask-repeat:no-repeat] [mask-size:contain]" />
+              <span aria-hidden="true" className="block h-[52px] w-[250px] max-w-full bg-black [mask-image:url('/assets/brand/jawhar-white.svg')] [mask-position:left_center] [mask-repeat:no-repeat] [mask-size:contain]" />
             </Link>
             <p className="mt-3 font-serif text-2xl italic">Essence of Levant</p>
           </div>
@@ -366,7 +366,7 @@ export function Footer() {
             <ul className="space-y-3 text-base">{["Shipping & Returns", "Privacy Policy", "Terms & Conditions"].map(label => <li key={label}><span aria-disabled="true">{label} <span className="text-xs opacity-75">— coming soon</span></span></li>)}</ul>
           </div>
         </div>
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-[#dfcebc]/30 pt-7 text-xs md:mt-24">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-black/30 pt-7 text-xs md:mt-24">
           <p>© {new Date().getFullYear()} Jawhar. All rights reserved.</p>
           <a href="#top" className={`inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:underline ${focus}`}>Back to top <Arrow direction="up" /></a>
         </div>

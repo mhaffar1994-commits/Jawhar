@@ -69,7 +69,7 @@ export function useBag() {
 
 export function QuantityControl({ quantity, onChange, label }: { quantity: number; onChange: (quantity: number) => void; label: string }) {
   return (
-    <div className="inline-flex min-h-12 items-center border border-[#541039]/35" role="group" aria-label={label}>
+    <div className="inline-flex min-h-12 items-center border border-[#967bb6]/35" role="group" aria-label={label}>
       <button type="button" aria-label={`Decrease ${label}`} className={`grid min-h-12 min-w-11 place-items-center text-xl disabled:opacity-30 ${focus}`} disabled={quantity <= 1} onClick={() => onChange(quantity - 1)}>−</button>
       <output className="min-w-8 text-center text-sm tabular-nums" aria-live="polite">{quantity}</output>
       <button type="button" aria-label={`Increase ${label}`} className={`grid min-h-12 min-w-11 place-items-center text-xl disabled:opacity-30 ${focus}`} disabled={quantity >= 99} onClick={() => onChange(quantity + 1)}>+</button>
@@ -99,20 +99,20 @@ export function BagProvider({ children }: { children: ReactNode }) {
       {children}
       <dialog ref={dialog} aria-labelledby="bag-title" onClose={() => opener.current?.focus()} onClick={(event) => { if (event.target === event.currentTarget) close(); }} className="shop-bag m-0 ml-auto h-dvh max-h-none w-full max-w-[480px] overflow-y-auto border-0 bg-[#dfcebc] p-0 text-black">
         <div className="flex min-h-full flex-col p-6 md:p-9">
-          <div className="flex items-start justify-between gap-4 border-b border-[#541039]/25 pb-6">
-            <div><h2 id="bag-title" className="font-serif text-4xl leading-none">Your bag</h2><p className="mt-3 text-sm text-[#541039]">Preview only · no orders or payments</p></div>
-            <button type="button" autoFocus aria-label="Close bag" onClick={close} className={`grid size-11 shrink-0 place-items-center rounded-full border border-[#541039]/35 text-2xl ${focus}`}>×</button>
+          <div className="flex items-start justify-between gap-4 border-b border-[#967bb6]/25 pb-6">
+            <div><h2 id="bag-title" className="font-serif text-4xl leading-none">Your bag</h2><p className="mt-3 text-sm text-[#49365c]">Preview only · no orders or payments</p></div>
+            <button type="button" autoFocus aria-label="Close bag" onClick={close} className={`grid size-11 shrink-0 place-items-center rounded-full border border-[#967bb6]/35 text-2xl ${focus}`}>×</button>
           </div>
           {count === 0 ? (
             <div className="flex flex-1 flex-col justify-center py-12">
               <p className="font-serif text-3xl italic">Your bag is empty.</p>
-              <button type="button" onClick={close} className={`mt-6 self-start border-b border-[#541039] py-2 text-sm text-[#541039] ${focus}`}>Continue exploring</button>
+              <button type="button" onClick={close} className={`mt-6 self-start border-b border-[#967bb6] py-2 text-sm text-[#49365c] ${focus}`}>Continue exploring</button>
             </div>
           ) : (
             <>
               <ul className="flex-1">
                 {moments.filter(moment => bag[moment.slug]).map(moment => (
-                  <li key={moment.slug} className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-[#541039]/20 py-6">
+                  <li key={moment.slug} className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-[#967bb6]/20 py-6">
                     <Link href={momentHref(moment.slug)} onClick={close} aria-label={`Explore ${moment.name}`} className={`bg-[#f3ebe2] ${focus}`}>
                       <Image src={"/assets/images/" + moment.image} alt="" width={1024} height={1536} className="h-full w-full object-contain p-2" />
                     </Link>
@@ -130,7 +130,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
               <div className="pt-7">
                 <p className="flex justify-between gap-3 text-sm"><span>Items</span><span>{count}</span></p>
                 <p className="mt-3 flex justify-between gap-3 text-sm"><span>Subtotal</span><span>Pricing pending</span></p>
-                <button type="button" disabled className="mt-6 min-h-14 w-full bg-[#541039]/25 px-6 text-sm text-black/65">Checkout not available</button>
+                <button type="button" disabled className="mt-6 min-h-14 w-full bg-[#967bb6]/25 px-6 text-sm text-black/65">Checkout not available</button>
                 <p className="mt-3 text-xs leading-relaxed text-black/70">Your selection is stored only on this device. Checkout, delivery and payments will be enabled in a future release.</p>
               </div>
             </>

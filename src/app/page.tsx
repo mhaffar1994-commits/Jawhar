@@ -109,7 +109,7 @@ function GalleryCarousel({ mobile = false }: { mobile?: boolean }) {
         <div className="flex flex-1 items-center gap-2" aria-label="Gallery progress">
           {slides.map((slide, index) => (
             <button key={index} type="button" aria-label={`Show ${slide.chapter} ${mobile ? (index % 2) + 1 : "collection"}`} aria-current={active === index ? "true" : undefined} onClick={() => goTo(index)} className="group flex min-h-11 flex-1 items-center focus-visible:outline-2 focus-visible:outline-offset-2">
-              <span className={`h-[2px] w-full ${active === index ? "bg-[#541039]" : "bg-black/15 group-hover:bg-black/40"}`} />
+              <span className={`h-[2px] w-full ${active === index ? "bg-[#967bb6]" : "bg-black/15 group-hover:bg-black/40"}`} />
             </button>
           ))}
         </div>
