@@ -314,7 +314,7 @@ const footerNavigation = [
 
 export function Footer() {
   return (
-    <footer role="contentinfo" className="bg-[#967bb6] px-6 pb-8 pt-16 text-black md:px-12 md:pt-24 lg:px-20">
+    <footer role="contentinfo" className="border-t border-[#967bb6]/40 bg-[#dfcebc] px-6 pb-8 pt-16 text-black md:px-12 md:pt-24 lg:px-20">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_0.9fr_1fr]">
           <div>
@@ -325,14 +325,14 @@ export function Footer() {
           </div>
           <nav aria-label="Footer navigation">
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Explore</h2>
-            <ul className="space-y-3 text-base">{footerNavigation.map(([label, href]) => <li key={href}><Link href={href} className={`underline-offset-4 hover:underline ${focus}`}>{label}</Link></li>)}</ul>
+            <ul className="space-y-3 text-base">{footerNavigation.map(([label, href]) => <li key={href}><Link href={href} className={`decoration-[#967bb6] decoration-2 underline-offset-4 hover:text-[#49365c] hover:underline ${focus}`}>{label}</Link></li>)}</ul>
           </nav>
           <div className="min-w-0">
             <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.16em]">Connect</h2>
             <ul className="space-y-3 text-base">
               <li>
-                <a href={`mailto:${foundationEmail}`} aria-label={`Email Jawhar at ${foundationEmail}`} title={foundationEmail} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+                <a href={`mailto:${foundationEmail}`} aria-label={`Email Jawhar at ${foundationEmail}`} title={foundationEmail} className={`inline-flex items-center gap-2 decoration-[#967bb6] decoration-2 underline-offset-4 hover:text-[#49365c] hover:underline ${focus}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-[#967bb6]">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="m3 7 9 6 9-6" />
                   </svg>
@@ -340,8 +340,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={instagramUrl} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-5 shrink-0">
+                <a href={instagramUrl} className={`inline-flex items-center gap-2 decoration-[#967bb6] decoration-2 underline-offset-4 hover:text-[#49365c] hover:underline ${focus}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-5 shrink-0 text-[#967bb6]">
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
                     <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
@@ -350,8 +350,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={linkedinUrl} className={`inline-flex items-center gap-2 underline-offset-4 hover:underline ${focus}`}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+                <a href={linkedinUrl} className={`inline-flex items-center gap-2 decoration-[#967bb6] decoration-2 underline-offset-4 hover:text-[#49365c] hover:underline ${focus}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-[#967bb6]">
                     <rect x="3" y="3" width="18" height="18" rx="2" />
                     <path d="M7.5 10v7M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
                     <circle cx="7.5" cy="7" r="0.9" fill="currentColor" stroke="none" />
@@ -366,9 +366,9 @@ export function Footer() {
             <ul className="space-y-3 text-base">{["Shipping & Returns", "Privacy Policy", "Terms & Conditions"].map(label => <li key={label}><span aria-disabled="true">{label} <span className="text-xs opacity-75">— coming soon</span></span></li>)}</ul>
           </div>
         </div>
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-black/30 pt-7 text-xs md:mt-24">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-[#967bb6]/55 pt-7 text-xs md:mt-24">
           <p>© {new Date().getFullYear()} Jawhar. All rights reserved.</p>
-          <a href="#top" className={`inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:underline ${focus}`}>Back to top <Arrow direction="up" /></a>
+          <a href="#top" className={`inline-flex min-h-11 items-center gap-3 [&_svg]:text-[#967bb6] decoration-[#967bb6] decoration-2 underline-offset-4 hover:text-[#49365c] hover:underline ${focus}`}>Back to top <Arrow direction="up" /></a>
         </div>
       </div>
     </footer>
