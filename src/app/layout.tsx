@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="motion-safe:scroll-smooth" data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"
