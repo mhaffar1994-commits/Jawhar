@@ -16,10 +16,27 @@ const navigation = [
 const videoSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_VIDEO || "/assets/video/jawhar-hero.mp4";
 const posterSource = process.env.NEXT_PUBLIC_JAWHAR_HERO_POSTER || "/assets/video/jawhar-hero-poster.webp";
 
-const foundationPhotos = {
+type FoundationPhoto = {
+  src: string;
+  alt: string;
+  position: string;
+  caption?: { text: string; credit: string; quotation?: boolean };
+};
+
+const foundationPhotos: Record<"people" | "land", FoundationPhoto[]> = {
   people: [
-    { src: "/assets/images/foundation-people-harvest.webp", alt: "Woman harvesting pink roses", position: "object-[50%_45%]" },
-    { src: "/assets/images/foundation-people-rose-graded.webp", alt: "Man holding a pink rose", position: "object-center" },
+    {
+      src: "/assets/images/foundation-people-harvest.webp",
+      alt: "Woman harvesting pink roses",
+      position: "object-[50%_45%]",
+      caption: { text: "Recognizing the people that matter.", credit: "Photo: Barbara Masaad (SlowFood Beirut)" },
+    },
+    {
+      src: "/assets/images/foundation-people-rose-graded.webp",
+      alt: "Man holding a pink rose",
+      position: "object-center",
+      caption: { text: "“People staying close to the land results in innovation.”", credit: "— Zuhajr Jawhar, Founder", quotation: true },
+    },
   ],
   land: [
     { src: "/assets/images/foundation-orchard-soft.webp", alt: "Citrus trees surrounding a wooden harvesting ladder", position: "object-[50%_63%]" },
@@ -30,6 +47,7 @@ const foundationPhotos = {
 function GalleryCarousel({ mobile = false }: { mobile?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [revealedPhoto, setRevealedPhoto] = useState<string | null>(null);
   const slides = mobile
     ? [...foundationPhotos.people.map((photo) => ({ chapter: "people" as const, photos: [photo] })), ...foundationPhotos.land.map((photo) => ({ chapter: "land" as const, photos: [photo] }))]
     : [{ chapter: "people" as const, photos: foundationPhotos.people }, { chapter: "land" as const, photos: foundationPhotos.land }];
@@ -77,7 +95,9 @@ function GalleryCarousel({ mobile = false }: { mobile?: boolean }) {
         onScroll={(event) => {
           const element = event.currentTarget;
           const next = Math.round(element.scrollLeft / Math.max(1, element.clientWidth));
-          setActive(Math.max(0, Math.min(slides.length - 1, next)));
+          const nextSlide = Math.max(0, Math.min(slides.length - 1, next));
+          if (nextSlide !== active) setRevealedPhoto(null);
+          setActive(nextSlide);
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -92,15 +112,40 @@ function GalleryCarousel({ mobile = false }: { mobile?: boolean }) {
         {slides.map((slide, index) => (
           <div key={`${slide.chapter}-${index}`} className="w-full shrink-0 snap-start snap-always" role="group" aria-label={`${slide.chapter}, ${index + 1} of ${slides.length}`}>
             <div className="grid grid-cols-12 items-start gap-4 md:gap-x-8 lg:gap-x-10">
-              {slide.photos.map((photo, photoIndex) => (
-                <figure key={photo.src} className={mobile
-                  ? "relative col-span-12 aspect-[4/5] overflow-hidden bg-[#d5ac8a]"
+              {slide.photos.map((photo, photoIndex) => {
+                const captionId = `gallery-caption-${mobile ? "mobile" : "desktop"}-${index}-${photoIndex}`;
+                const expanded = revealedPhoto === photo.src;
+                const photoLayout = mobile
+                  ? "col-span-12 aspect-[4/5]"
                   : photoIndex === 0
-                    ? "relative col-span-8 aspect-[4/3] overflow-hidden bg-[#d5ac8a]"
-                    : "relative col-span-4 mt-10 aspect-[4/5] overflow-hidden bg-[#d5ac8a] lg:mt-16"}>
-                  <Image src={photo.src} alt={photo.alt} fill sizes={mobile ? "(max-width: 767px) calc(100vw - 48px), 1px" : photoIndex === 0 ? "(max-width: 767px) 1px, 60vw" : "(max-width: 767px) 1px, 30vw"} className={`object-cover ${photo.position}`} />
-                </figure>
-              ))}
+                    ? "col-span-8 aspect-[4/3]"
+                    : "col-span-4 mt-10 aspect-[4/5] lg:mt-16";
+                return (
+                  <figure key={photo.src} className={`group relative overflow-hidden bg-[#d5ac8a] ${photoLayout}`}>
+                    <Image src={photo.src} alt={photo.alt} fill sizes={mobile ? "(max-width: 767px) calc(100vw - 48px), 1px" : photoIndex === 0 ? "(max-width: 767px) 1px, 60vw" : "(max-width: 767px) 1px, 30vw"} className={`object-cover ${photo.position}`} />
+                    {photo.caption && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label={`${expanded ? "Hide" : "Show"} caption: ${photo.alt}`}
+                          aria-expanded={expanded}
+                          aria-controls={captionId}
+                          tabIndex={active === index ? 0 : -1}
+                          onClick={() => setRevealedPhoto(expanded ? null : photo.src)}
+                          onKeyDown={(event) => { if (event.key === "Escape") setRevealedPhoto(null); }}
+                          className="peer absolute inset-0 z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#dfcebc]"
+                        >
+                          {!expanded && <span aria-hidden="true" className="absolute bottom-3 right-3 grid size-8 place-items-center rounded-full bg-black/60 font-serif text-base italic text-white [@media(hover:hover)]:hidden">i</span>}
+                        </button>
+                        <figcaption id={captionId} className={`pointer-events-none absolute inset-x-0 bottom-0 bg-black/65 px-4 py-4 text-[#f3ebe2] transition-opacity duration-300 motion-reduce:transition-none md:px-5 md:py-5 ${expanded ? "opacity-100" : "opacity-0 group-hover:opacity-100 peer-focus-visible:opacity-100"}`}>
+                          <p className={`font-serif text-lg leading-tight md:text-xl ${photo.caption.quotation ? "italic" : ""}`}>{photo.caption.text}</p>
+                          <p className="mt-2 text-xs leading-relaxed text-[#f3ebe2]/90">{photo.caption.credit}</p>
+                        </figcaption>
+                      </>
+                    )}
+                  </figure>
+                );
+              })}
             </div>
           </div>
         ))}
